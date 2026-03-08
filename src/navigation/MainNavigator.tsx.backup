@@ -1,0 +1,90 @@
+import React, {useEffect, useRef} from 'react';
+import {createNativeStackNavigator} from '@react-navigation/native-stack';
+import {CommonActions} from '@react-navigation/native';
+import {RootStackParamList} from '../types';
+import AuthNavigator from './AuthNavigator';
+import DrawerNavigator from './DrawerNavigator';
+import {useAuth} from '../context/AuthContext';
+
+const Stack = createNativeStackNavigator<RootStackParamList>();
+
+// Global ref to access navigation from App.tsx
+let globalNavigationRef: any = null;
+
+export const setGlobalNavigationRef = (ref: any) => {
+  globalNavigationRef = ref;
+};
+
+const MainNavigator: React.FC = () => {
+  const {isAuthenticated} = useAuth();
+  const prevAuthStateRef = useRef<boolean | null>(null);
+
+  console.log('[MainNavigator] Rendering with isAuthenticated:', isAuthenticated);
+
+  // Navigate programmatically when auth state changes using global ref
+  useEffect(() => {
+    // Skip initial render
+    if (prevAuthStateRef.current === null) {
+      prevAuthStateRef.current = isAuthenticated;
+      return;
+    }
+
+    // Only navigate if auth state actually changed
+    if (prevAuthStateRef.current !== isAuthenticated) {
+      console.log('[MainNavigator] Auth state changed from', prevAuthStateRef.current, 'to', isAuthenticated);
+      
+      const targetRoute = isAuthenticated ? 'Main' : 'Auth';
+      console.log('[MainNavigator] Attempting to navigate to:', targetRoute);
+      
+      // Try multiple times with delays to ensure navigation is ready
+      const attemptNavigation = (attempt: number = 0) => {
+        if (globalNavigationRef?.isReady()) {
+          try {
+            console.log('[MainNavigator] Navigation ready, resetting to:', targetRoute);
+            globalNavigationRef.dispatch(
+              CommonActions.reset({
+                index: 0,
+                routes: [{name: targetRoute as any}],
+              })
+            );
+            console.log('[MainNavigator] Navigation reset successful');
+          } catch (error) {
+            console.error('[MainNavigator] Navigation reset error:', error);
+            if (attempt < 3) {
+              setTimeout(() => attemptNavigation(attempt + 1), 200);
+            }
+          }
+        } else {
+          console.log('[MainNavigator] Navigation not ready, attempt:', attempt);
+          if (attempt < 5) {
+            setTimeout(() => attemptNavigation(attempt + 1), 100);
+          }
+        }
+      };
+
+      attemptNavigation();
+      prevAuthStateRef.current = isAuthenticated;
+    }
+  }, [isAuthenticated]);
+
+  // Use a key on the Navigator itself to force complete remount when auth state changes
+  const navigatorKey = isAuthenticated ? 'authenticated' : 'unauthenticated';
+
+  return (
+    <Stack.Navigator
+      key={navigatorKey}
+      screenOptions={{
+        headerShown: false,
+        // Root level transitions should be instant (no animation between Auth/Main)
+        animation: 'none',
+        freezeOnBlur: false,
+      }}
+      initialRouteName={isAuthenticated ? 'Main' : 'Auth'}>
+      <Stack.Screen name="Auth" component={AuthNavigator} />
+      <Stack.Screen name="Main" component={DrawerNavigator} />
+    </Stack.Navigator>
+  );
+};
+
+export default MainNavigator;
+

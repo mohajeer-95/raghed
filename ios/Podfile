@@ -1,0 +1,58 @@
+# Resolve react_native_pods.rb with node to allow for hoisting
+require Pod::Executable.execute_command('node', ['-p',
+  'require.resolve(
+    "react-native/scripts/react_native_pods.rb",
+    {paths: [process.argv[1]]},
+  )', __dir__]).strip
+
+platform :ios, min_ios_version_supported
+prepare_react_native_project!
+
+# IMPORTANT:
+# Avoid `use_frameworks!` / global `use_modular_headers!` here.
+# They can cause module-map conflicts with React Native (e.g. Hermes / react_runtime redefinition),
+# and trigger build errors like "Could not build module UIKit" or "Redefinition of module 'react_runtime'".
+# Prefer the default (static libraries) unless you have a specific pod that requires frameworks.
+
+target 'rageed' do
+  config = use_native_modules!
+
+  # Firebase Swift pods (e.g. FirebaseCoreInternal) need GoogleUtilities to be modular when using static libraries.
+  # Do this selectively (NOT global `use_modular_headers!`) to avoid React Native/Hermes module-map conflicts.
+  pod 'GoogleUtilities', :modular_headers => true
+  pod 'FirebaseCore', :modular_headers => true
+  pod 'FirebaseCoreInternal', :modular_headers => true
+  pod 'FirebaseInstallations', :modular_headers => true
+
+  use_react_native!(
+    :path => config[:reactNativePath],
+    # An absolute path to your application root.
+    :app_path => "#{Pod::Config.instance.installation_root}/.."
+  )
+
+  post_install do |installer|
+    react_native_post_install(
+      installer,
+      config[:reactNativePath],
+      :mac_catalyst_enabled => false,
+      # :ccache_enabled => true
+    )
+
+    # Workaround: avoid `@import FirebaseCore;` inside Firebase internal headers.
+    # In some static library setups CocoaPods may not generate a FirebaseCore modulemap,
+    # which breaks compilation with "Module 'FirebaseCore' not found".
+    firebasecore_import_files = [
+      "FirebaseInstallations/FirebaseCore/Extension/FirebaseCoreInternal.h",
+      "FirebaseMessaging/FirebaseCore/Extension/FirebaseCoreInternal.h",
+      "FirebaseCoreExtension/FirebaseCore/Extension/FirebaseCoreInternal.h",
+      "FirebaseCore/FirebaseCore/Extension/FirebaseCoreInternal.h",
+    ].map { |p| File.join(installer.sandbox.root.to_s, p) }
+
+    firebasecore_import_files.each do |path|
+      next unless File.exist?(path)
+      contents = File.read(path)
+      next unless contents.include?("@import FirebaseCore;")
+      File.write(path, contents.gsub("@import FirebaseCore;", "#import <FirebaseCore/FirebaseCore.h>"))
+    end
+  end
+end

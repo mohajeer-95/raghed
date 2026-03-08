@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "147712727654",
+    "project_id": "ragheed-b912b",
+    "storage_bucket": "ragheed-b912b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:147712727654:android:46f2b5277c4c9c2f1c6ba7",
+        "android_client_info": {
+          "package_name": "com.rageed"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBrbpJhUy4X8o-gx-pbf4n5DcC3AASt29Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

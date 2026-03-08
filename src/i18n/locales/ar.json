@@ -1,0 +1,522 @@
+{
+  "common": {
+    "loading": "جاري التحميل...",
+    "error": "خطأ",
+    "success": "نجح",
+    "cancel": "إلغاء",
+    "save": "حفظ",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "close": "إغلاق",
+    "confirm": "تأكيد",
+    "yes": "نعم",
+    "no": "لا",
+    "ok": "موافق",
+    "add": "إضافة",
+    "or": "أو",
+    "toast": {
+      "requestFailedTitle": "فشل الطلب",
+      "searchErrorTitle": "خطأ في البحث",
+      "addedToCart": "تمت الإضافة إلى السلة",
+      "addToCartFailed": "فشلت الإضافة إلى السلة",
+      "pleaseTryAgain": "يرجى المحاولة مرة أخرى",
+      "comingSoon": "قريباً",
+      "supportComingSoonMessage": "سنقوم بربط البريد الإلكتروني والواتساب قريباً.",
+      "shareTitle": "مشاركة",
+      "shareComingSoonMessage": "ميزة المشاركة ستكون متاحة قريباً"
+    }
+  },
+  "aboutMe": {
+    "title": "حولي",
+    "editProfile": "تعديل الملف الشخصي",
+    "changePassword": "تغيير كلمة المرور",
+    "preferences": "التفضيلات",
+    "pushNotifications": "الإشعارات",
+    "darkMode": "الوضع الليلي",
+    "followDeviceAppearance": "اتباع مظهر الجهاز",
+    "language": "اللغة",
+    "selectLanguage": "اختر اللغة",
+    "english": "الإنجليزية",
+    "arabic": "العربية",
+    "logout": "تسجيل الخروج",
+    "logoutConfirm": "هل أنت متأكد أنك تريد تسجيل الخروج؟",
+    "phoneNumber": "رقم الهاتف",
+    "role": "الدور",
+    "team": "الفريق",
+    "joinedDate": "تاريخ الانضمام",
+    "notProvided": "غير متوفر",
+    "notAvailable": "غير متاح",
+    "profileUpdated": "تم تحديث الملف الشخصي",
+    "profileUpdateFailed": "فشل التحديث",
+    "passwordChanged": "تم تغيير كلمة المرور",
+    "passwordChangeFailed": "خطأ في كلمة المرور",
+    "preferencesSaved": "تم حفظ التفضيلات",
+    "preferencesError": "خطأ في التفضيلات",
+    "currentPassword": "كلمة المرور الحالية",
+    "newPassword": "كلمة المرور الجديدة",
+    "confirmNewPassword": "تأكيد كلمة المرور الجديدة",
+    "enterCurrentPassword": "أدخل كلمة المرور الحالية",
+    "enterNewPassword": "أدخل كلمة المرور الجديدة",
+    "confirmNewPasswordPlaceholder": "تأكيد كلمة المرور الجديدة",
+    "name": "الاسم",
+    "email": "البريد الإلكتروني",
+    "phone": "الهاتف",
+    "enterName": "أدخل اسمك",
+    "emailCannotBeChanged": "لا يمكن تغيير البريد الإلكتروني",
+    "enterPhoneNumber": "أدخل رقم الهاتف",
+    "nameRequired": "الاسم مطلوب",
+    "fillAllFields": "املأ جميع الحقول",
+    "passwordsDoNotMatch": "كلمات المرور غير متطابقة",
+    "weakPassword": "كلمة مرور ضعيفة",
+    "passwordMinLength": "يجب أن تكون كلمة المرور 6 أحرف على الأقل",
+    "adminSettings": "إعدادات المسؤول",
+    "exportAllData": "تصدير جميع البيانات",
+    "resetCurrentMonth": "إعادة تعيين الشهر الحالي",
+    "sendAnnouncement": "إرسال إعلان",
+    "exportDataConfirm": "سيتم تصدير جميع بيانات النظام كملف PDF/CSV. المتابعة؟",
+    "resetMonthConfirm": "سيتم إعادة تعيين جميع المجموعات والمصروفات للشهر الحالي. لا يمكن التراجع عن هذا الإجراء. هل أنت متأكد؟",
+    "announcementTitle": "العنوان",
+    "announcementMessage": "الرسالة",
+    "enterAnnouncementTitle": "أدخل عنوان الإعلان",
+    "enterAnnouncementMessage": "أدخل رسالة الإعلان",
+    "missingFields": "حقول مفقودة",
+    "fillTitleAndMessage": "يرجى ملء العنوان والرسالة",
+    "announcementSent": "تم إرسال الإعلان",
+    "announcementError": "خطأ في الإعلان",
+    "exportRequested": "تم طلب التصدير",
+    "exportFileReady": "ستتلقى الملف المُصدّر عندما يكون جاهزاً.",
+    "exportFailed": "فشل التصدير",
+    "resetTriggered": "تم تشغيل إعادة تعيين الشهر",
+    "resetProcessing": "سيقوم الخادم بمعالجة إعادة التعيين قريباً.",
+    "resetFailed": "فشلت إعادة التعيين",
+    "avatarUpdated": "تم تحديث الصورة الشخصية",
+    "uploadFailed": "فشل الرفع",
+    "imagePickerError": "خطأ في اختيار الصورة",
+    "failedToPickImage": "فشل اختيار الصورة",
+    "loadingProfile": "جاري تحميل الملف الشخصي...",
+    "savingChanges": "جاري حفظ التغييرات..."
+  },
+  "profile": {
+    "title": "الملف الشخصي",
+    "aboutMe": "حولي",
+    "myOrders": "طلباتي",
+    "myAddresses": "عناويني",
+    "paymentMethods": "طرق الدفع",
+    "transactions": "المعاملات",
+    "notifications": "الإشعارات",
+    "categories": "الأقسام",
+    "language": "اللغة",
+    "signOut": "تسجيل الخروج",
+    "signOutConfirm": "هل أنت متأكد أنك تريد تسجيل الخروج؟",
+    "signOutSuccess": {
+      "title": "تم تسجيل الخروج",
+      "message": "تم تسجيل الخروج بنجاح"
+    },
+    "signOutFailed": {
+      "title": "فشل تسجيل الخروج",
+      "message": "يرجى المحاولة مرة أخرى"
+    },
+    "languageChanged": {
+      "title": "تم تغيير اللغة",
+      "message": "تم تحديث لغة التطبيق"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "مرحباً بعودتك 👋",
+      "subtitle": "سجل الدخول لمتابعة التسوق مع راجيد.",
+      "email": "البريد الإلكتروني",
+      "emailPlaceholder": "yourname@example.com",
+      "password": "كلمة المرور",
+      "passwordPlaceholder": "أدخل كلمة المرور",
+      "forgotPassword": "نسيت كلمة المرور؟",
+      "button": "تسجيل الدخول",
+      "buttonLoading": "جاري تسجيل الدخول...",
+      "noAccount": "ليس لديك حساب؟",
+      "signUp": "إنشاء حساب",
+      "emailRequired": "البريد الإلكتروني مطلوب.",
+      "emailInvalid": "يرجى إدخال بريد إلكتروني صحيح.",
+      "passwordRequired": "كلمة المرور مطلوبة.",
+      "loginFailed": "فشل تسجيل الدخول",
+      "incorrectCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+      "checkInfo": "تحقق من معلوماتك",
+      "fixFields": "يرجى إصلاح الحقول المميزة.",
+      "welcomeBack": "مرحباً بعودتك 👋",
+      "redirecting": "جاري توجيهك إلى المتجر."
+    },
+    "signup": {
+      "title": "إنشاء حساب",
+      "subtitle": "انضم إلى راجيد وابدأ التسوق للبقالة الطازجة.",
+      "fullName": "الاسم الكامل",
+      "fullNamePlaceholder": "أحمد محمد",
+      "email": "البريد الإلكتروني",
+      "emailPlaceholder": "yourname@example.com",
+      "phoneNumber": "رقم الهاتف",
+      "phoneNumberPlaceholder": "962789866244",
+      "password": "كلمة المرور",
+      "passwordPlaceholder": "أدخل كلمة المرور",
+      "button": "إنشاء حساب",
+      "buttonLoading": "جاري إنشاء الحساب...",
+      "hasAccount": "لديك حساب بالفعل؟",
+      "login": "تسجيل الدخول",
+      "nameRequired": "الاسم مطلوب.",
+      "emailRequired": "البريد الإلكتروني مطلوب.",
+      "emailInvalid": "يرجى إدخال بريد إلكتروني صحيح.",
+      "phoneRequired": "رقم الهاتف مطلوب.",
+      "phoneInvalid": "يرجى إدخال رقم هاتف صحيح (10-15 رقم).",
+      "passwordRequired": "كلمة المرور مطلوبة.",
+      "passwordMinLength": "يجب أن تكون كلمة المرور 6 أحرف على الأقل.",
+      "signupFailed": "فشل إنشاء الحساب",
+      "accountCreated": "تم إنشاء الحساب! 🎉",
+      "verifyOTP": "يرجى التحقق من رمز OTP للمتابعة.",
+      "checkInfo": "تحقق من معلوماتك",
+      "fixFields": "يرجى إصلاح الحقول المميزة."
+    },
+    "forgotPassword": {
+      "title": "نسيت كلمة المرور",
+      "subtitle": "أدخل رقم هاتفك لإعادة تعيين كلمة المرور ومتابعة التسوق.",
+      "phoneNumber": "رقم الهاتف",
+      "phoneNumberPlaceholder": "+1234567890",
+      "button": "إرسال رمز OTP",
+      "buttonLoading": "جاري إرسال الرمز...",
+      "rememberedPassword": "تذكرت كلمة المرور؟",
+      "backToLogin": "العودة لتسجيل الدخول",
+      "phoneRequired": "رقم الهاتف مطلوب.",
+      "phoneInvalid": "أدخل رقم هاتف صحيح مع رمز الدولة.",
+      "checkInfo": "تحقق من معلوماتك",
+      "enterPhone": "يرجى إدخال رقم هاتفك.",
+      "invalidPhone": "رقم هاتف غير صحيح",
+      "phoneFormat": "استخدم الأرقام فقط وأضف رمز الدولة إذا لزم الأمر.",
+      "codeSent": "تم إرسال رمز إعادة التعيين",
+      "checkPhone": "يرجى التحقق من هاتفك للحصول على رمز OTP لإعادة تعيين كلمة المرور.",
+      "sendFailed": "تعذر إرسال الرمز"
+    },
+    "phoneVerification": {
+      "title": "التحقق من رقم الهاتف",
+      "subtitle": "أدخل رقم هاتفك لتلقي رمز التحقق.",
+      "phoneNumber": "رقم الهاتف",
+      "phoneNumberPlaceholder": "+1234567890",
+      "countryCode": "رمز الدولة",
+      "button": "إرسال رمز التحقق",
+      "buttonLoading": "جاري الإرسال...",
+      "phoneRequired": "رقم الهاتف مطلوب.",
+      "phoneInvalid": "يرجى إدخال رقم هاتف صحيح مع رمز الدولة.",
+      "codeSent": "تم إرسال رمز التحقق",
+      "checkPhone": "يرجى التحقق من هاتفك للحصول على الرمز."
+    },
+    "otpVerification": {
+      "title": "التحقق من رمز OTP",
+      "subtitle": "أدخل الرمز المكون من 6 أرقام المرسل إلى {{phoneNumber}}",
+      "subtitleDefault": "أدخل الرمز المكون من 6 أرقام المرسل إلى هاتفك",
+      "codeSentTo": "لقد أرسلنا رمزاً مكوناً من 6 أرقام إلى {{phoneNumber}} للتحقق من حسابك",
+      "codeSentToDefault": "لقد أرسلنا رمزاً مكوناً من 6 أرقام إلى هاتفك للتحقق من حسابك",
+      "button": "التحقق",
+      "buttonLoading": "جاري التحقق...",
+      "resend": "إعادة إرسال رمز OTP",
+      "resendLoading": "جاري الإرسال...",
+      "resendIn": "إعادة الإرسال خلال {{seconds}} ثانية",
+      "didntReceive": "لم تستلم الرمز؟",
+      "codeRequired": "يرجى إدخال رمز OTP المكون من 6 أرقام بالكامل.",
+      "codeInvalid": "رمز OTP غير صحيح. يرجى المحاولة مرة أخرى.",
+      "verificationFailed": "فشل التحقق",
+      "accountVerified": "تم التحقق من الحساب! 🎉",
+      "welcome": "مرحباً بك في راجيد! ابدأ التسوق الآن.",
+      "otpResent": "تم إعادة إرسال رمز OTP",
+      "checkPhone": "يرجى التحقق من هاتفك للحصول على الرمز الجديد.",
+      "resendFailed": "فشل إعادة الإرسال",
+      "referenceMissing": "مرجع OTP مفقود. يرجى التسجيل مرة أخرى.",
+      "phoneMissing": "رقم الهاتف مفقود. يرجى التسجيل مرة أخرى."
+    },
+    "errors": {
+      "networkError": "خطأ في الشبكة. يرجى التحقق من اتصالك بالإنترنت.",
+      "serverError": "خطأ في الخادم. يرجى المحاولة مرة أخرى لاحقاً.",
+      "unknownError": "حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.",
+      "requestFailed": "فشل الطلب"
+    },
+    "google": {
+      "continueWith": "المتابعة مع Google",
+      "signingIn": "جاري تسجيل الدخول مع Google...",
+      "success": "تم تسجيل الدخول بنجاح",
+      "authFailed": "فشل المصادقة مع Google",
+      "networkError": "خطأ في الشبكة",
+      "checkConnection": "يرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى.",
+      "invalidToken": "رمز Google غير صحيح. يرجى المحاولة مرة أخرى.",
+      "cancelled": "تم إلغاء تسجيل الدخول",
+      "playServicesError": "خدمات Google Play غير متاحة",
+      "configureError": "لم يتم تكوين Google Sign-In. يرجى الاتصال بالدعم."
+    }
+  },
+  "notifications": {
+    "permission": {
+      "title": "تفعيل الإشعارات",
+      "message": "ابق على اطلاع بحالة الطلبات والعروض والتحديثات المهمة.",
+      "allow": "السماح بالإشعارات",
+      "notNow": "ليس الآن",
+      "denied": "الإشعارات معطلة. يمكنك تفعيلها من الإعدادات.",
+      "settings": "فتح الإعدادات"
+    },
+    "tokenRegistration": {
+      "success": "تم تفعيل الإشعارات",
+      "failed": "فشل تفعيل الإشعارات"
+    }
+  },
+  "permissions": {
+    "common": {
+      "notNow": "ليس الآن",
+      "later": "لاحقاً"
+    },
+    "location": {
+      "title": "السماح بالوصول إلى الموقع",
+      "message": "نستخدم موقعك للعثور على عنوانك بسرعة وضمان توصيل دقيق.",
+      "allow": "سماح"
+    },
+    "notifications": {
+      "title": "ابق على اطلاع على طلباتك",
+      "message": "فعّل الإشعارات لتتبع حالة طلباتك واستلام العروض الخاصة.",
+      "enable": "تفعيل الإشعارات"
+    }
+  },
+  "home": {
+    "searchPlaceholder": "البحث عن المنتجات…",
+    "categories": "الفئات",
+    "popularDeals": "العروض الشائعة",
+    "seeAll": "عرض الكل",
+    "loadingBanners": "جاري تحميل البانرات...",
+    "loadingCategories": "جاري تحميل الفئات...",
+    "loadingDeals": "جاري تحميل العروض...",
+    "noCategories": "لا توجد فئات متاحة",
+    "noDeals": "لا توجد عروض شائعة متاحة",
+    "errorTitle": "تعذر تحميل المحتوى",
+    "errorSubtitle": "يرجى التحقق من اتصالك والمحاولة مرة أخرى.",
+    "retry": "إعادة المحاولة",
+    "order": {
+      "incoming": "الطلب رقم {{orderNumber}} هو {{status}}",
+      "estimatedTime": "الوقت المتوقع: {{time}}",
+      "viewOrder": "عرض الطلب"
+    },
+    "empty": {
+      "categories": "لا توجد فئات متاحة في الوقت الحالي",
+      "products": "لا توجد منتجات متاحة في الوقت الحالي",
+      "banners": "لا توجد عروض ترويجية متاحة"
+    }
+  },
+  "favorites": {
+    "title": "مفضلاتي",
+    "clearAll": "مسح الكل",
+    "searchPlaceholder": "البحث في المفضلات…",
+    "loading": "جاري تحميل المفضلات...",
+    "empty": {
+      "title": "لا توجد مفضلات بعد",
+      "subtitle": "اضغط على أيقونة القلب على أي منتج لإضافته إلى مفضلاتك",
+      "cta": "تصفح المنتجات"
+    },
+    "error": {
+      "title": "تعذر تحميل المفضلات",
+      "subtitle": "يرجى التحقق من اتصالك والمحاولة مرة أخرى.",
+      "retry": "إعادة المحاولة"
+    },
+    "cleared": {
+      "title": "تم المسح",
+      "message": "تم حذف جميع المفضلات"
+    },
+    "clearFailed": {
+      "title": "خطأ",
+      "message": "فشل مسح المفضلات"
+    }
+  },
+  "profile": {
+    "title": "الملف الشخصي",
+    "aboutMe": "حولي",
+    "myOrders": "طلباتي",
+    "myAddresses": "عناويني",
+    "paymentMethods": "طرق الدفع",
+    "transactions": "المعاملات",
+    "notifications": "الإشعارات",
+    "categories": "الفئات",
+    "language": "اللغة",
+    "signOut": "تسجيل الخروج",
+    "signOutConfirm": "هل أنت متأكد أنك تريد تسجيل الخروج؟",
+    "signOutSuccess": {
+      "title": "تم تسجيل الخروج",
+      "message": "تم تسجيل خروجك بنجاح"
+    },
+    "signOutFailed": {
+      "title": "فشل تسجيل الخروج",
+      "message": "يرجى المحاولة مرة أخرى"
+    },
+    "languageChanged": {
+      "title": "تم تغيير اللغة",
+      "message": "تم تحديث لغة التطبيق"
+    }
+  },
+  "popularDeals": {
+    "title": "العروض الشائعة",
+    "searchPlaceholder": "البحث عن المنتجات…",
+    "loading": "جاري تحميل العروض...",
+    "productsCount": "{{count}} منتج",
+    "sort": {
+      "popular": "الأكثر شعبية",
+      "priceLow": "السعر: من الأقل إلى الأعلى",
+      "priceHigh": "السعر: من الأعلى إلى الأقل",
+      "rating": "الأعلى تقييماً"
+    },
+    "empty": {
+      "title": "لا توجد عروض متاحة",
+      "subtitle": "تحقق لاحقاً للحصول على عروض رائعة"
+    },
+    "error": {
+      "title": "تعذر تحميل العروض",
+      "subtitle": "يرجى التحقق من اتصالك والمحاولة مرة أخرى.",
+      "retry": "إعادة المحاولة"
+    }
+  },
+  "product": {
+    "errorTitle": "فشل تحميل المنتج",
+    "errorSubtitle": "يرجى المحاولة مرة أخرى لاحقاً",
+    "reviews": {
+      "title": "التقييمات",
+      "count": "{{count}} تقييم",
+      "noReviews": "لا توجد تقييمات بعد",
+      "viewAll": "عرض كل التقييمات"
+    }
+  },
+  "reviews": {
+    "screenTitle": "التقييمات",
+    "emptyTitle": "لا توجد تقييمات بعد",
+    "emptySubtitle": "كن أول من يقيّم هذا المنتج",
+    "addReviewButton": "اكتب تقييماً",
+    "submit": "إرسال التقييم",
+    "ratingLabel": "تقييمك",
+    "ratingRequired": "يرجى اختيار تقييم.",
+    "commentLabel": "مراجعتك (اختياري)",
+    "commentPlaceholder": "شارك تجربتك مع هذا المنتج…",
+    "successTitle": "شكراً لك!",
+    "successMessage": "تم إرسال تقييمك بنجاح.",
+    "errorTitle": "فشل إرسال التقييم",
+    "errorMessage": "تعذر إرسال التقييم. يرجى المحاولة مرة أخرى."
+  },
+  "cart": {
+    "title": "سلة التسوق",
+    "shoppingCart": "سلة التسوق",
+    "subtitle": "{{count}} عنصر",
+    "deliveryAddress": "عنوان التوصيل",
+    "addDeliveryAddress": "إضافة عنوان التوصيل",
+    "checkoutCta": "الدفع",
+    "addressRequired": "يرجى إضافة عنوان التوصيل",
+    "empty": {
+      "title": "سلة التسوق فارغة",
+      "subtitle": "أضف المنتجات للمتابعة إلى الدفع.",
+      "cta": "تصفح المنتجات"
+    },
+    "summary": {
+      "title": "الملخص",
+      "subtotal": "المجموع الفرعي",
+      "delivery": "التوصيل",
+      "discount": "الخصم",
+      "total": "الإجمالي"
+    },
+    "checkout": "المتابعة إلى الدفع",
+    "loading": "جاري تحميل السلة...",
+    "updateFailed": {
+      "title": "فشل التحديث",
+      "message": "تعذر تحديث الكمية"
+    },
+    "removeFailed": {
+      "title": "فشل الحذف",
+      "message": "تعذر حذف العنصر"
+    },
+    "loadFailed": {
+      "title": "فشل تحميل السلة",
+      "message": "تعذر تحميل عناصر السلة"
+    }
+  },
+  "checkout": {
+    "title": "إتمام الشراء",
+    "subtitle": "تأكيد العنوان، طريقة الدفع، ووقت التوصيل",
+    "continueToReview": "متابعة للمراجعة",
+    "address": {
+      "title": "عنوان التوصيل",
+      "titleShort": "العنوان",
+      "defaultSubtitle": "موقع التوصيل الافتراضي",
+      "empty": "لا توجد عناوين محفوظة. أضف عنواناً جديداً.",
+      "addNew": "إضافة عنوان جديد",
+      "loading": "جاري تحميل العناوين…",
+      "selectFirst": "يرجى اختيار عنوان التوصيل",
+      "loadErrorTitle": "تعذر تحميل العناوين",
+      "loadErrorMessage": "يرجى المحاولة مرة أخرى."
+    },
+    "payment": {
+      "title": "طريقة الدفع",
+      "titleShort": "الدفع",
+      "empty": "لا توجد بطاقات محفوظة. أضف بطاقة جديدة.",
+      "addNew": "إضافة بطاقة جديدة",
+      "loading": "جاري تحميل البطاقات…",
+      "selectFirst": "يرجى اختيار طريقة الدفع",
+      "loadErrorTitle": "تعذر تحميل البطاقات",
+      "loadErrorMessage": "يرجى المحاولة مرة أخرى."
+    },
+    "delivery": {
+      "title": "وقت التوصيل",
+      "titleShort": "وقت التوصيل",
+      "empty": "لا توجد أوقات توصيل متاحة.",
+      "loading": "جاري تحميل أوقات التوصيل…",
+      "selectFirst": "يرجى اختيار وقت التوصيل",
+      "loadErrorTitle": "تعذر تحميل أوقات التوصيل",
+      "loadErrorMessage": "يرجى المحاولة مرة أخرى."
+    },
+    "summary": {
+      "title": "ملخص الطلب"
+    }
+  },
+  "categories": {
+    "title": "جميع الفئات",
+    "searchPlaceholder": "البحث في الفئات…",
+    "loading": "جاري تحميل الفئات...",
+    "empty": {
+      "title": "لا توجد فئات",
+      "subtitle": "حاول البحث بكلمات مختلفة"
+    },
+    "error": {
+      "title": "تعذر تحميل الفئات",
+      "subtitle": "يرجى التحقق من اتصالك والمحاولة مرة أخرى.",
+      "retry": "إعادة المحاولة"
+    }
+  },
+  "drawer": {
+    "sections": {
+      "main": "الرئيسية",
+      "settings": "الإعدادات"
+    },
+    "items": {
+      "home": "الرئيسية",
+      "notifications": "الإشعارات",
+      "profile": "الملف الشخصي",
+      "aboutMe": "حولي",
+      "myAddresses": "عناويني",
+      "myOrders": "طلباتي",
+      "creditCards": "البطاقات الائتمانية",
+      "transactions": "المعاملات"
+    },
+    "logout": "تسجيل الخروج",
+    "appName": "Motive Crew",
+    "crewMember": "عضو الفريق"
+  },
+  "navigation": {
+    "home": "الرئيسية",
+    "categories": "الفئات",
+    "favorites": "المفضلات",
+    "cart": "السلة",
+    "profile": "الملف الشخصي"
+  },
+  "noInternet": {
+    "title": "لا يوجد اتصال بالإنترنت",
+    "description": "يرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى. يلزم وجود اتصال نشط بالإنترنت لاستخدام هذا التطبيق.",
+    "retry": "إعادة المحاولة",
+    "info": "سيقوم التطبيق تلقائياً بالكشف عند استعادة اتصالك"
+  },
+  "deliveryAddressPill": {
+    "title": "عنوان التوصيل",
+    "emptyText": "إضافة عنوان",
+    "loadingText": "جاري التحميل…"
+  }
+}

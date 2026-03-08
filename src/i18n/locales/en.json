@@ -1,0 +1,497 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "close": "Close",
+    "confirm": "Confirm",
+    "yes": "Yes",
+    "no": "No",
+    "ok": "OK",
+    "add": "Add",
+    "or": "OR",
+    "toast": {
+      "requestFailedTitle": "Request Failed",
+      "searchErrorTitle": "Search Error",
+      "addedToCart": "Added to cart",
+      "addToCartFailed": "Add to cart failed",
+      "pleaseTryAgain": "Please try again",
+      "comingSoon": "Coming soon",
+      "supportComingSoonMessage": "We will connect email & WhatsApp shortly.",
+      "shareTitle": "Share",
+      "shareComingSoonMessage": "Share functionality coming soon"
+    }
+  },
+  "aboutMe": {
+    "title": "About Me",
+    "editProfile": "Edit Profile",
+    "changePassword": "Change Password",
+    "preferences": "Preferences",
+    "pushNotifications": "Push Notifications",
+    "darkMode": "Dark Mode",
+    "followDeviceAppearance": "Follow device appearance",
+    "language": "Language",
+    "selectLanguage": "Select Language",
+    "english": "English",
+    "arabic": "Arabic",
+    "logout": "Logout",
+    "logoutConfirm": "Are you sure you want to log out?",
+    "phoneNumber": "Phone Number",
+    "role": "Role",
+    "team": "Team",
+    "joinedDate": "Joined Date",
+    "notProvided": "Not provided",
+    "notAvailable": "Not available",
+    "profileUpdated": "Profile updated",
+    "profileUpdateFailed": "Update failed",
+    "passwordChanged": "Password changed",
+    "passwordChangeFailed": "Password error",
+    "preferencesSaved": "Preferences saved",
+    "preferencesError": "Preferences error",
+    "currentPassword": "Current Password",
+    "newPassword": "New Password",
+    "confirmNewPassword": "Confirm New Password",
+    "enterCurrentPassword": "Enter current password",
+    "enterNewPassword": "Enter new password",
+    "confirmNewPasswordPlaceholder": "Confirm new password",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "enterName": "Enter your name",
+    "emailCannotBeChanged": "Email cannot be changed",
+    "enterPhoneNumber": "Enter phone number",
+    "nameRequired": "Name is required",
+    "fillAllFields": "Fill in all fields",
+    "passwordsDoNotMatch": "Passwords do not match",
+    "weakPassword": "Weak password",
+    "passwordMinLength": "Password must be at least 6 characters",
+    "adminSettings": "Admin Settings",
+    "exportAllData": "Export All Data",
+    "resetCurrentMonth": "Reset Current Month",
+    "sendAnnouncement": "Send Announcement",
+    "exportDataConfirm": "This will export all system data as PDF/CSV. Continue?",
+    "resetMonthConfirm": "This will reset all collections and expenses for the current month. This action cannot be undone. Are you sure?",
+    "announcementTitle": "Title",
+    "announcementMessage": "Message",
+    "enterAnnouncementTitle": "Enter announcement title",
+    "enterAnnouncementMessage": "Enter announcement message",
+    "missingFields": "Missing fields",
+    "fillTitleAndMessage": "Please fill in title and message",
+    "announcementSent": "Announcement sent",
+    "announcementError": "Announcement error",
+    "exportRequested": "Export requested",
+    "exportFileReady": "You will receive the exported file when ready.",
+    "exportFailed": "Export failed",
+    "resetTriggered": "Month reset triggered",
+    "resetProcessing": "Backend will process the reset shortly.",
+    "resetFailed": "Reset failed",
+    "avatarUpdated": "Avatar updated",
+    "uploadFailed": "Upload failed",
+    "imagePickerError": "Image picker error",
+    "failedToPickImage": "Failed to pick image",
+    "loadingProfile": "Loading profile...",
+    "savingChanges": "Saving your changes..."
+  },
+  "auth": {
+    "login": {
+      "title": "Welcome Back 👋",
+      "subtitle": "Sign in to continue shopping with Rageed.",
+      "email": "Email",
+      "emailPlaceholder": "yourname@example.com",
+      "password": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "forgotPassword": "Forgot Password?",
+      "button": "Login",
+      "buttonLoading": "Signing you in...",
+      "noAccount": "Don't have an account?",
+      "signUp": "Sign Up",
+      "emailRequired": "Email is required.",
+      "emailInvalid": "Please enter a valid email.",
+      "passwordRequired": "Password is required.",
+      "loginFailed": "Login failed",
+      "incorrectCredentials": "Incorrect email or password.",
+      "checkInfo": "Check your info",
+      "fixFields": "Please fix the highlighted fields.",
+      "welcomeBack": "Welcome back 👋",
+      "redirecting": "Redirecting you to the store."
+    },
+    "signup": {
+      "title": "Create Account",
+      "subtitle": "Join Rageed and start shopping fresh groceries.",
+      "fullName": "Full Name",
+      "fullNamePlaceholder": "John Doe",
+      "email": "Email",
+      "emailPlaceholder": "yourname@example.com",
+      "phoneNumber": "Phone Number",
+      "phoneNumberPlaceholder": "962789866244",
+      "password": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "button": "Sign Up",
+      "buttonLoading": "Creating account...",
+      "hasAccount": "Already have an account?",
+      "login": "Login",
+      "nameRequired": "Name is required.",
+      "emailRequired": "Email is required.",
+      "emailInvalid": "Please enter a valid email.",
+      "phoneRequired": "Phone number is required.",
+      "phoneInvalid": "Please enter a valid phone number (10-15 digits).",
+      "passwordRequired": "Password is required.",
+      "passwordMinLength": "Password must be at least 6 characters.",
+      "signupFailed": "Signup failed",
+      "accountCreated": "Account created! 🎉",
+      "verifyOTP": "Please verify your OTP to continue.",
+      "checkInfo": "Check your info",
+      "fixFields": "Please fix the highlighted fields."
+    },
+    "forgotPassword": {
+      "title": "Forgot Password",
+      "subtitle": "Enter your phone number to reset your password and continue shopping.",
+      "phoneNumber": "Phone number",
+      "phoneNumberPlaceholder": "+1234567890",
+      "button": "Send OTP",
+      "buttonLoading": "Sending code...",
+      "rememberedPassword": "Remembered your password?",
+      "backToLogin": "Back to login",
+      "phoneRequired": "Phone number is required.",
+      "phoneInvalid": "Enter a valid phone number with country code.",
+      "checkInfo": "Check your info",
+      "enterPhone": "Please enter your phone number.",
+      "invalidPhone": "Invalid phone number",
+      "phoneFormat": "Use digits only and include country code if needed.",
+      "codeSent": "Reset code sent",
+      "checkPhone": "Please check your phone for the OTP code to reset your password.",
+      "sendFailed": "Unable to send code"
+    },
+    "phoneVerification": {
+      "title": "Verify Phone Number",
+      "subtitle": "Enter your phone number to receive a verification code.",
+      "phoneNumber": "Phone Number",
+      "phoneNumberPlaceholder": "+1234567890",
+      "countryCode": "Country Code",
+      "button": "Send Verification Code",
+      "buttonLoading": "Sending...",
+      "phoneRequired": "Phone number is required.",
+      "phoneInvalid": "Please enter a valid phone number with country code.",
+      "codeSent": "Verification code sent",
+      "checkPhone": "Please check your phone for the code."
+    },
+    "otpVerification": {
+      "title": "Verify OTP",
+      "subtitle": "Enter the 6-digit code sent to {{phoneNumber}}",
+      "subtitleDefault": "Enter the 6-digit code sent to your phone",
+      "codeSentTo": "We've sent a 6-digit code to {{phoneNumber}} to verify your account",
+      "codeSentToDefault": "We've sent a 6-digit code to your phone to verify your account",
+      "button": "Verify",
+      "buttonLoading": "Verifying...",
+      "resend": "Resend OTP",
+      "resendLoading": "Sending...",
+      "resendIn": "Resend in {{seconds}}s",
+      "didntReceive": "Didn't receive the code?",
+      "codeRequired": "Please enter the complete 6-digit OTP code.",
+      "codeInvalid": "Invalid OTP code. Please try again.",
+      "verificationFailed": "Verification failed",
+      "accountVerified": "Account verified! 🎉",
+      "welcome": "Welcome to Rageed! Start shopping now.",
+      "otpResent": "OTP Resent",
+      "checkPhone": "Please check your phone for the new code.",
+      "resendFailed": "Resend failed",
+      "referenceMissing": "OTP reference is missing. Please sign up again.",
+      "phoneMissing": "Phone number is missing. Please sign up again."
+    },
+    "errors": {
+      "networkError": "Network error. Please check your internet connection.",
+      "serverError": "Server error. Please try again later.",
+      "unknownError": "An unexpected error occurred. Please try again.",
+      "requestFailed": "Request failed"
+    },
+    "google": {
+      "continueWith": "Continue with Google",
+      "signingIn": "Signing in with Google...",
+      "success": "Signed in successfully",
+      "authFailed": "Google authentication failed",
+      "networkError": "Network error",
+      "checkConnection": "Please check your internet connection and try again.",
+      "invalidToken": "Invalid Google token. Please try again.",
+      "cancelled": "Sign in cancelled",
+      "playServicesError": "Google Play Services not available",
+      "configureError": "Google Sign-In not configured. Please contact support."
+    }
+  },
+  "notifications": {
+    "permission": {
+      "title": "Enable Notifications",
+      "message": "Stay updated with order status, promotions, and important updates.",
+      "allow": "Allow Notifications",
+      "notNow": "Not Now",
+      "denied": "Notifications are disabled. You can enable them in Settings.",
+      "settings": "Open Settings"
+    },
+    "tokenRegistration": {
+      "success": "Notifications enabled",
+      "failed": "Failed to enable notifications"
+    }
+  },
+  "permissions": {
+    "common": {
+      "notNow": "Not now",
+      "later": "Later"
+    },
+    "location": {
+      "title": "Allow location access",
+      "message": "We use your location to find your address faster and ensure accurate delivery.",
+      "allow": "Allow"
+    },
+    "notifications": {
+      "title": "Stay updated on your orders",
+      "message": "Enable notifications to track your order status and receive special offers.",
+      "enable": "Enable Notifications"
+    }
+  },
+  "home": {
+    "searchPlaceholder": "Search products…",
+    "categories": "Categories",
+    "popularDeals": "Popular Deals",
+    "seeAll": "See All",
+    "loadingBanners": "Loading banners...",
+    "loadingCategories": "Loading categories...",
+    "loadingDeals": "Loading deals...",
+    "noCategories": "No categories available",
+    "noDeals": "No popular deals available",
+    "errorTitle": "Unable to load content",
+    "errorSubtitle": "Please check your connection and try again.",
+    "retry": "Retry",
+    "order": {
+      "incoming": "Order #{{orderNumber}} is {{status}}",
+      "estimatedTime": "Estimated time: {{time}}",
+      "viewOrder": "View Order"
+    },
+    "empty": {
+      "categories": "No categories available at the moment",
+      "products": "No products available at the moment",
+      "banners": "No promotions available"
+    }
+  },
+  "favorites": {
+    "title": "My Favorites",
+    "clearAll": "Clear All",
+    "searchPlaceholder": "Search favorites…",
+    "loading": "Loading favorites...",
+    "empty": {
+      "title": "No favorites yet",
+      "subtitle": "Tap the heart icon on any product to add it to your favorites",
+      "cta": "Browse Products"
+    },
+    "error": {
+      "title": "Unable to load favorites",
+      "subtitle": "Please check your connection and try again.",
+      "retry": "Retry"
+    },
+    "cleared": {
+      "title": "Cleared",
+      "message": "All favorites removed"
+    },
+    "clearFailed": {
+      "title": "Error",
+      "message": "Failed to clear favorites"
+    }
+  },
+  "profile": {
+    "title": "Profile",
+    "aboutMe": "About Me",
+    "myOrders": "My Orders",
+    "myAddresses": "My Addresses",
+    "paymentMethods": "Payment Methods",
+    "transactions": "Transactions",
+    "notifications": "Notifications",
+    "categories": "Categories",
+    "language": "Language",
+    "signOut": "Sign Out",
+    "signOutConfirm": "Are you sure you want to sign out?",
+    "signOutSuccess": {
+      "title": "Signed out",
+      "message": "You have been signed out successfully"
+    },
+    "signOutFailed": {
+      "title": "Sign out failed",
+      "message": "Please try again"
+    },
+    "languageChanged": {
+      "title": "Language changed",
+      "message": "The app language has been updated"
+    }
+  },
+  "popularDeals": {
+    "title": "Popular Deals",
+    "searchPlaceholder": "Search products…",
+    "loading": "Loading deals...",
+    "productsCount": "{{count}} products",
+    "sort": {
+      "popular": "Most Popular",
+      "priceLow": "Price: Low to High",
+      "priceHigh": "Price: High to Low",
+      "rating": "Highest Rated"
+    },
+    "empty": {
+      "title": "No deals available",
+      "subtitle": "Check back later for amazing deals"
+    },
+    "error": {
+      "title": "Unable to load deals",
+      "subtitle": "Please check your connection and try again.",
+      "retry": "Retry"
+    }
+  },
+  "product": {
+    "errorTitle": "Failed to load product",
+    "errorSubtitle": "Please try again later",
+    "reviews": {
+      "title": "Reviews",
+      "count": "{{count}} reviews",
+      "noReviews": "No reviews yet",
+      "viewAll": "View all reviews"
+    }
+  },
+  "reviews": {
+    "screenTitle": "Reviews",
+    "emptyTitle": "No reviews yet",
+    "emptySubtitle": "Be the first to review this product",
+    "addReviewButton": "Write a review",
+    "submit": "Submit review",
+    "ratingLabel": "Your rating",
+    "ratingRequired": "Please select a rating.",
+    "commentLabel": "Your review (optional)",
+    "commentPlaceholder": "Share your experience with this product…",
+    "successTitle": "Thank you!",
+    "successMessage": "Your review has been submitted.",
+    "errorTitle": "Review failed",
+    "errorMessage": "Could not submit your review. Please try again."
+  },
+  "cart": {
+    "title": "My Cart",
+    "shoppingCart": "Shopping Cart",
+    "subtitle": "{{count}} item(s)",
+    "deliveryAddress": "Delivery Address",
+    "addDeliveryAddress": "Add delivery address",
+    "checkoutCta": "Checkout",
+    "addressRequired": "Please add a delivery address",
+    "empty": {
+      "title": "Your cart is empty",
+      "subtitle": "Add products to proceed to checkout.",
+      "cta": "Browse Products"
+    },
+    "summary": {
+      "title": "Summary",
+      "subtotal": "Subtotal",
+      "delivery": "Delivery",
+      "discount": "Discount",
+      "total": "Total"
+    },
+    "checkout": "Proceed to Checkout",
+    "loading": "Loading cart...",
+    "updateFailed": {
+      "title": "Update failed",
+      "message": "Could not update quantity"
+    },
+    "removeFailed": {
+      "title": "Remove failed",
+      "message": "Could not remove item"
+    },
+    "loadFailed": {
+      "title": "Cart load failed",
+      "message": "Unable to load cart items"
+    }
+  },
+  "checkout": {
+    "title": "Checkout",
+    "subtitle": "Confirm address, payment and delivery time",
+    "continueToReview": "Continue to Review",
+    "address": {
+      "title": "Delivery Address",
+      "titleShort": "Address",
+      "defaultSubtitle": "Default delivery location",
+      "empty": "No saved addresses. Add a new one.",
+      "addNew": "Add new address",
+      "loading": "Loading addresses…",
+      "selectFirst": "Please select a delivery address",
+      "loadErrorTitle": "Could not load addresses",
+      "loadErrorMessage": "Please try again."
+    },
+    "payment": {
+      "title": "Payment Method",
+      "titleShort": "Payment",
+      "empty": "No saved cards. Add a new one.",
+      "addNew": "Add new card",
+      "loading": "Loading cards…",
+      "selectFirst": "Please select a payment method",
+      "loadErrorTitle": "Could not load cards",
+      "loadErrorMessage": "Please try again."
+    },
+    "delivery": {
+      "title": "Delivery Time",
+      "titleShort": "Delivery time",
+      "empty": "No delivery time slots available.",
+      "loading": "Loading delivery times…",
+      "selectFirst": "Please select a delivery time",
+      "loadErrorTitle": "Could not load delivery times",
+      "loadErrorMessage": "Please try again."
+    },
+    "summary": {
+      "title": "Order Summary"
+    }
+  },
+  "categories": {
+    "title": "All Categories",
+    "searchPlaceholder": "Search categories…",
+    "loading": "Loading categories...",
+    "empty": {
+      "title": "No categories found",
+      "subtitle": "Try searching with different keywords"
+    },
+    "error": {
+      "title": "Unable to load categories",
+      "subtitle": "Please check your connection and try again.",
+      "retry": "Retry"
+    }
+  },
+  "drawer": {
+    "sections": {
+      "main": "Main",
+      "settings": "Settings"
+    },
+    "items": {
+      "home": "Home",
+      "notifications": "Notifications",
+      "profile": "Profile",
+      "aboutMe": "About Me",
+      "myAddresses": "My Addresses",
+      "myOrders": "My Orders",
+      "creditCards": "Credit Cards",
+      "transactions": "Transactions"
+    },
+    "logout": "Logout",
+    "appName": "Motive Crew",
+    "crewMember": "Crew Member"
+  },
+  "navigation": {
+    "home": "Home",
+    "categories": "Categories",
+    "favorites": "Favorites",
+    "cart": "Cart",
+    "profile": "Profile"
+  },
+  "noInternet": {
+    "title": "No Internet Connection",
+    "description": "Please check your internet connection and try again. An active internet connection is required to use this app.",
+    "retry": "Retry",
+    "info": "The app will automatically detect when your connection is restored"
+  },
+  "deliveryAddressPill": {
+    "title": "Delivery Address",
+    "emptyText": "Add address",
+    "loadingText": "Loading…"
+  }
+}
