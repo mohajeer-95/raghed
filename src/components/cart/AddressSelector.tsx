@@ -1,6 +1,7 @@
 import React, {memo} from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
+import {useTranslation} from 'react-i18next';
 import {useTheme} from '../../context/ThemeContext';
 import PressableFeedback from '../common/PressableFeedback';
 
@@ -23,6 +24,7 @@ const AddressSelectorComponent: React.FC<AddressSelectorProps> = ({
   onSelect,
   onManagePress,
 }) => {
+  const {t} = useTranslation();
   const {theme} = useTheme();
   const palette = theme.colors;
 
@@ -39,13 +41,17 @@ const AddressSelectorComponent: React.FC<AddressSelectorProps> = ({
         },
       ]}>
       <View style={styles.header}>
-        <Text style={[styles.title, {color: palette.text}]}>Delivery Address</Text>
+        <Text style={[styles.title, {color: palette.text}]}>
+          {t('checkout.address.title')}
+        </Text>
         <PressableFeedback
           feedbackType="opacity"
           pressOpacity={0.7}
           onPress={onManagePress}
           hitSlop={{top: 8, bottom: 8, left: 8, right: 8}}>
-          <Text style={[styles.manage, {color: palette.primary}]}>Change</Text>
+          <Text style={[styles.manage, {color: palette.primary}]}>
+            {t('common.edit')}
+          </Text>
         </PressableFeedback>
       </View>
 
@@ -68,7 +74,7 @@ const AddressSelectorComponent: React.FC<AddressSelectorProps> = ({
         </PressableFeedback>
       ) : (
         <Text style={[styles.empty, {color: palette.textSecondary}]}>
-          No addresses found. Add one to proceed.
+          {t('checkout.address.empty')}
         </Text>
       )}
     </View>

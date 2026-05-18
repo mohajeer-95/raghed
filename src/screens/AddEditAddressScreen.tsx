@@ -5,6 +5,7 @@ import {NavigationProp, RouteProp, useNavigation, useRoute} from '@react-navigat
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import {useQueryClient} from '@tanstack/react-query';
 import Toast from 'react-native-toast-message';
+import {useTranslation} from 'react-i18next';
 import {useTheme} from '../context/ThemeContext';
 import {AddressForm, AddressPayload} from '../components/address/AddressForm';
 import {MainStackParamList} from '../types';
@@ -15,6 +16,7 @@ type RouteProps = RouteProp<MainStackParamList, 'AddEditAddress'>;
 
 const AddEditAddressScreen: React.FC = () => {
   const {theme} = useTheme();
+  const {t} = useTranslation();
   const palette = theme.colors;
   const navigation = useNavigation<NavigationProp<MainStackParamList>>();
   const route = useRoute<RouteProps>();
@@ -82,7 +84,10 @@ const AddEditAddressScreen: React.FC = () => {
 
       Toast.show({
         type: 'success',
-        text1: mode === 'add' ? 'Address added' : 'Address updated',
+        text1:
+          mode === 'add'
+            ? t('addressForm.toast.added')
+            : t('addressForm.toast.updated'),
       });
     } catch (error: any) {
       const serverErrors =
@@ -92,11 +97,11 @@ const AddEditAddressScreen: React.FC = () => {
         (serverErrors && Array.isArray(serverErrors) && serverErrors[0]) ||
         error?.response?.data?.message ||
         error?.message ||
-        'Please try again';
+        t('common.toast.pleaseTryAgain');
 
       Toast.show({
         type: 'error',
-        text1: 'Address save failed',
+        text1: t('addressForm.toast.saveFailed'),
         text2: String(message),
       });
     } finally {
@@ -111,7 +116,9 @@ const AddEditAddressScreen: React.FC = () => {
           <Icon name="arrow-back" size={24} color={palette.text} />
         </TouchableOpacity>
         <Text style={[styles.headerTitle, {color: palette.text}]}>
-          {mode === 'add' ? 'Add Address' : 'Edit Address'}
+          {mode === 'add'
+            ? t('addressForm.screenTitle.add')
+            : t('addressForm.screenTitle.edit')}
         </Text>
         <View style={styles.placeholder} />
       </View>

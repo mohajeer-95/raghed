@@ -12,6 +12,7 @@ import {
   FlatList,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
+import {useTranslation} from 'react-i18next';
 import {useTheme} from '../../context/ThemeContext';
 import {useLanguage} from '../../context/LanguageContext';
 
@@ -66,6 +67,7 @@ const CityPicker: React.FC<{
   isRTL: boolean;
   palette: any;
 }> = ({value, onSelect, error, isRTL, palette}) => {
+  const {t} = useTranslation();
   const [modalVisible, setModalVisible] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -100,7 +102,7 @@ const CityPicker: React.FC<{
               styles.inputText,
               {color: value ? palette.text : palette.textSecondary},
             ]}>
-            {value || 'Select City'}
+            {value || t('addressForm.placeholders.selectCity')}
           </Text>
         </View>
         <Icon
@@ -118,7 +120,9 @@ const CityPicker: React.FC<{
         <View style={styles.modalOverlay}>
           <View style={[styles.modalContent, {backgroundColor: palette.surface}]}>
             <View style={[styles.modalHeader, {borderBottomColor: palette.border}]}>
-              <Text style={[styles.modalTitle, {color: palette.text}]}>Select City</Text>
+              <Text style={[styles.modalTitle, {color: palette.text}]}>
+                {t('addressForm.cityPicker.title')}
+              </Text>
               <TouchableOpacity
                 onPress={() => setModalVisible(false)}
                 style={styles.modalCloseButton}>
@@ -130,7 +134,7 @@ const CityPicker: React.FC<{
               <Icon name="search" size={20} color={palette.textSecondary} />
               <TextInput
                 style={[styles.searchInput, {color: palette.text}]}
-                placeholder="Search cities..."
+                placeholder={t('addressForm.cityPicker.searchPlaceholder')}
                 placeholderTextColor={palette.textSecondary}
                 value={searchQuery}
                 onChangeText={setSearchQuery}
@@ -177,6 +181,7 @@ export const AddressForm: React.FC<AddressFormProps> = ({
 }) => {
   const {theme} = useTheme();
   const {isRTL} = useLanguage();
+  const {t} = useTranslation();
   const palette = theme.colors;
 
   const [form, setForm] = useState<AddressPayload>({
@@ -233,13 +238,13 @@ export const AddressForm: React.FC<AddressFormProps> = ({
 
   const validate = () => {
     const next: Record<string, string> = {};
-    if (!form.name.trim()) next.name = 'Name is required';
-    if (!form.phone.trim()) next.phone = 'Phone is required';
+    if (!form.name.trim()) next.name = t('addressForm.validation.nameRequired');
+    if (!form.phone.trim()) next.phone = t('addressForm.validation.phoneRequired');
     else if (!phoneRegex.test(form.phone.trim()))
-      next.phone = 'Enter a valid phone number';
-    if (!form.address.trim()) next.address = 'Address is required';
-    if (!form.city.trim()) next.city = 'City is required';
-    if (!form.country.trim()) next.country = 'Country is required';
+      next.phone = t('addressForm.validation.phoneInvalid');
+    if (!form.address.trim()) next.address = t('addressForm.validation.addressRequired');
+    if (!form.city.trim()) next.city = t('addressForm.validation.cityRequired');
+    if (!form.country.trim()) next.country = t('addressForm.validation.countryRequired');
     setErrors(next);
     return Object.keys(next).length === 0;
   };
@@ -288,12 +293,14 @@ export const AddressForm: React.FC<AddressFormProps> = ({
       {/* Header Section */}
       <View style={styles.headerSection}>
       <Text style={[styles.title, {color: palette.text}]}>
-          {mode === 'add' ? 'Add New Address' : 'Edit Address'}
+          {mode === 'add'
+            ? t('addressForm.title.add')
+            : t('addressForm.title.edit')}
         </Text>
         <Text style={[styles.subtitle, {color: palette.textSecondary}]}>
           {mode === 'add'
-            ? 'Fill in your delivery address details'
-            : 'Update your address information'}
+            ? t('addressForm.subtitle.add')
+            : t('addressForm.subtitle.edit')}
       </Text>
       </View>
 
@@ -301,7 +308,9 @@ export const AddressForm: React.FC<AddressFormProps> = ({
       <View style={styles.formSection}>
         {/* Full Name */}
       <View style={styles.field}>
-          <Text style={[styles.label, {color: palette.text}]}>Full Name</Text>
+          <Text style={[styles.label, {color: palette.text}]}>
+            {t('addressForm.fields.fullName')}
+          </Text>
           <View style={inputStyle('name', !!errors.name)}>
             <Icon name="person" size={20} color={palette.textSecondary} style={iconStyle} />
         <TextInput
@@ -310,7 +319,7 @@ export const AddressForm: React.FC<AddressFormProps> = ({
           onChangeText={text => handleChange('name', text)}
               onFocus={() => setFocusedField('name')}
               onBlur={() => setFocusedField(null)}
-              placeholder="Enter your full name"
+              placeholder={t('addressForm.placeholders.fullName')}
           placeholderTextColor={palette.textSecondary}
               autoCapitalize="words"
         />
@@ -325,7 +334,9 @@ export const AddressForm: React.FC<AddressFormProps> = ({
 
         {/* Phone Number */}
       <View style={styles.field}>
-          <Text style={[styles.label, {color: palette.text}]}>Phone Number</Text>
+          <Text style={[styles.label, {color: palette.text}]}>
+            {t('addressForm.fields.phoneNumber')}
+          </Text>
           <View style={inputStyle('phone', !!errors.phone)}>
             <Icon name="phone" size={20} color={palette.textSecondary} style={iconStyle} />
         <TextInput
@@ -350,7 +361,9 @@ export const AddressForm: React.FC<AddressFormProps> = ({
 
         {/* Address */}
       <View style={styles.field}>
-        <Text style={[styles.label, {color: palette.text}]}>Address</Text>
+        <Text style={[styles.label, {color: palette.text}]}>
+          {t('addressForm.fields.address')}
+        </Text>
           <View
             style={[
               inputStyle('address', !!errors.address),
@@ -365,7 +378,7 @@ export const AddressForm: React.FC<AddressFormProps> = ({
           onChangeText={text => handleChange('address', text)}
               onFocus={() => setFocusedField('address')}
               onBlur={() => setFocusedField(null)}
-              placeholder="Street address, building, apartment number"
+              placeholder={t('addressForm.placeholders.address')}
           placeholderTextColor={palette.textSecondary}
               textAlignVertical="top"
         />
@@ -382,7 +395,9 @@ export const AddressForm: React.FC<AddressFormProps> = ({
       <View style={styles.row}>
           {/* City */}
         <View style={[styles.field, styles.half]}>
-          <Text style={[styles.label, {color: palette.text}]}>City</Text>
+          <Text style={[styles.label, {color: palette.text}]}>
+            {t('addressForm.fields.city')}
+          </Text>
             <CityPicker
             value={form.city}
               onSelect={city => handleChange('city', city)}
@@ -400,7 +415,9 @@ export const AddressForm: React.FC<AddressFormProps> = ({
 
           {/* Country */}
         <View style={[styles.field, styles.half]}>
-          <Text style={[styles.label, {color: palette.text}]}>Country</Text>
+          <Text style={[styles.label, {color: palette.text}]}>
+            {t('addressForm.fields.country')}
+          </Text>
             <View style={inputStyle('country', !!errors.country)}>
               <Icon name="public" size={20} color={palette.textSecondary} style={iconStyle} />
           <TextInput
@@ -409,7 +426,7 @@ export const AddressForm: React.FC<AddressFormProps> = ({
             onChangeText={text => handleChange('country', text)}
                 onFocus={() => setFocusedField('country')}
                 onBlur={() => setFocusedField(null)}
-                placeholder="Country"
+                placeholder={t('addressForm.placeholders.country')}
             placeholderTextColor={palette.textSecondary}
                 editable={false}
           />
@@ -428,9 +445,11 @@ export const AddressForm: React.FC<AddressFormProps> = ({
           <View style={styles.switchContent}>
             <Icon name="star" size={20} color={palette.primary} style={styles.switchIcon} />
             <View>
-              <Text style={[styles.switchLabel, {color: palette.text}]}>Set as default</Text>
+              <Text style={[styles.switchLabel, {color: palette.text}]}>
+                {t('addressForm.defaultToggle.label')}
+              </Text>
               <Text style={[styles.switchSubtext, {color: palette.textSecondary}]}>
-                Use this address for future orders
+                {t('addressForm.defaultToggle.hint')}
               </Text>
         </View>
       </View>
@@ -462,7 +481,9 @@ export const AddressForm: React.FC<AddressFormProps> = ({
           onPress={onCancel}
           disabled={submitting}
           activeOpacity={0.7}>
-          <Text style={[styles.buttonSecondaryText, {color: palette.text}]}>Cancel</Text>
+          <Text style={[styles.buttonSecondaryText, {color: palette.text}]}>
+            {t('common.cancel')}
+          </Text>
         </TouchableOpacity>
 
         <TouchableOpacity
@@ -482,7 +503,9 @@ export const AddressForm: React.FC<AddressFormProps> = ({
             <>
               <Icon name="check-circle" size={20} color={palette.surface} />
               <Text style={[styles.buttonPrimaryText, {color: palette.surface}]}>
-              {mode === 'add' ? 'Save Address' : 'Update Address'}
+              {mode === 'add'
+                ? t('addressForm.actions.save')
+                : t('addressForm.actions.update')}
             </Text>
             </>
           )}

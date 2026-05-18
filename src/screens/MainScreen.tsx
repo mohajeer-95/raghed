@@ -31,10 +31,9 @@ import {
 } from '../components/ecommerce/SkeletonLoader';
 import {
   mockBanners,
-  mockActiveOrder,
   Banner,
-  ActiveOrder,
 } from '../data/mockEcommerceData';
+import {useActiveOrder} from '../hooks/useActiveOrder';
 import {usePopularDeals} from '../hooks/usePopularDeals';
 import {useCategories} from '../hooks/useCategories';
 import {useBanners} from '../hooks/useBanners';
@@ -55,10 +54,12 @@ const MainScreen: React.FC = () => {
   const palette = theme.colors;
   const navigation = useNavigation<MainScreenNavigationProp>();
   const [refreshing, setRefreshing] = useState(false);
-  const [activeOrder, setActiveOrder] = useState<ActiveOrder | null>(
-    mockActiveOrder || null,
-  );
   const [addingDealId, setAddingDealId] = useState<string | null>(null);
+
+  const {
+    data: activeOrder = null,
+    refetch: refetchActiveOrder,
+  } = useActiveOrder();
   
   // Fetch popular deals from API
   const {
@@ -224,13 +225,13 @@ const MainScreen: React.FC = () => {
     setRefreshing(true);
     try {
       // Refetch popular deals, categories, and banners
-      await Promise.all([refetchDeals(), refetchCategories(), refetchBanners()]);
+      await Promise.all([refetchDeals(), refetchCategories(), refetchBanners(), refetchActiveOrder()]);
     } catch (error) {
       console.error('Error refreshing data:', error);
     } finally {
       setRefreshing(false);
     }
-  }, [refetchDeals, refetchCategories, refetchBanners]);
+  }, [refetchDeals, refetchCategories, refetchBanners, refetchActiveOrder]);
 
   // Memoized render functions
   const renderCategoryItem = useCallback(
@@ -315,18 +316,20 @@ const MainScreen: React.FC = () => {
           <View style={[styles.topRow, isRTL && styles.topRowRTL]}>
             <View style={[styles.brandRow, isRTL && styles.brandRowRTL]}>
               <Icon name="eco" size={26} color={palette.primary} />
-              <Text style={[styles.brandText, {color: palette.primary}]}>Rageed</Text>
+              <Text style={[styles.brandText, {color: palette.primary}]}>
+                {t('home.brandName')}
+              </Text>
             </View>
 
             <DeliveryAddressPill
               onPress={() => navigation.navigate('MyAddress')}
-              title="Delivery Address"
-              emptyText="Add address"
+              title={t('deliveryAddressPill.title')}
+              emptyText={t('deliveryAddressPill.emptyText')}
             />
           </View>
 
           <SearchBar
-            placeholder="Search products..."
+            placeholder={t('home.searchPlaceholder')}
             onPress={handleSearchPress}
             onFilterPress={handleFilterPress}
             editable={false}

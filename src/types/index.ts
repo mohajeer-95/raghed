@@ -191,6 +191,8 @@ export type MainStackParamList = {
         };
       }
     | undefined;
+  PrivacyPolicyScreen: undefined;
+  TermsConditionsScreen: undefined;
 };
 
 export type BottomTabParamList = {

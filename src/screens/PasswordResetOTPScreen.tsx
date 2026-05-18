@@ -18,6 +18,7 @@ import {useNavigation, useRoute, RouteProp} from '@react-navigation/native';
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import Toast from 'react-native-toast-message';
 import {SafeAreaView} from 'react-native-safe-area-context';
+import {useTranslation} from 'react-i18next';
 
 import {AuthStackParamList} from '../types';
 import colors from '../theme/colors';
@@ -39,6 +40,7 @@ const logoAssets = [
 ];
 
 const PasswordResetOTPScreen: React.FC = () => {
+  const {t} = useTranslation();
   const navigation = useNavigation<PasswordResetOTPNavigationProp>();
   const route = useRoute<PasswordResetOTPRouteProp>();
   const {phoneNumber, otpReference: initialOtpReference, otp: initialOtp} =
@@ -149,12 +151,12 @@ const PasswordResetOTPScreen: React.FC = () => {
     const otpToVerify = otpValue || otp.join('');
 
     if (otpToVerify.length !== 6) {
-      setError('Please enter the complete 6-digit OTP code.');
+      setError(t('auth.passwordResetOtp.validation.codeRequired'));
       return;
     }
 
     if (!otpReference) {
-      setError('OTP reference is missing. Please resend the code.');
+      setError(t('auth.passwordResetOtp.validation.referenceMissing'));
       return;
     }
 
@@ -175,17 +177,17 @@ const PasswordResetOTPScreen: React.FC = () => {
         payload?.reset_token || payload?.resetToken || payload?.token;
 
       if (!data?.success) {
-        throw new Error(data?.message || 'OTP verification failed');
+        throw new Error(data?.message || t('auth.passwordResetOtp.toast.verificationFailed'));
       }
 
       if (!resetToken) {
-        throw new Error('Reset token missing from server response.');
+        throw new Error(t('auth.passwordResetOtp.validation.resetTokenMissing'));
       }
 
       Toast.show({
         type: 'success',
-        text1: 'OTP verified',
-        text2: 'Set a new password to continue.',
+        text1: t('auth.passwordResetOtp.toast.verifiedTitle'),
+        text2: t('auth.passwordResetOtp.toast.verifiedMessage'),
       });
 
       navigation.navigate('ResetPassword', {
@@ -194,11 +196,13 @@ const PasswordResetOTPScreen: React.FC = () => {
       });
     } catch (err: any) {
       const message =
-        err?.response?.data?.message || err?.message || 'OTP verification failed';
+        err?.response?.data?.message ||
+        err?.message ||
+        t('auth.passwordResetOtp.toast.verificationFailed');
       setError(message);
       Toast.show({
         type: 'error',
-        text1: 'Verification failed',
+        text1: t('auth.passwordResetOtp.toast.verificationFailedTitle'),
         text2: message,
       });
     } finally {
@@ -224,7 +228,7 @@ const PasswordResetOTPScreen: React.FC = () => {
       const newOtp = payload?.otp || payload?.code;
 
       if (!data?.success) {
-        throw new Error(data?.message || 'Failed to resend OTP');
+        throw new Error(data?.message || t('auth.passwordResetOtp.toast.resendFailed'));
       }
 
       if (newOtpReference) {
@@ -242,8 +246,8 @@ const PasswordResetOTPScreen: React.FC = () => {
 
       Toast.show({
         type: 'success',
-        text1: 'OTP resent',
-        text2: 'Please check your phone for the new code.',
+        text1: t('auth.passwordResetOtp.toast.resentTitle'),
+        text2: t('auth.passwordResetOtp.toast.resentMessage'),
       });
 
       setTimeout(() => {
@@ -251,11 +255,13 @@ const PasswordResetOTPScreen: React.FC = () => {
       }, 100);
     } catch (err: any) {
       const message =
-        err?.response?.data?.message || err?.message || 'Failed to resend OTP';
+        err?.response?.data?.message ||
+        err?.message ||
+        t('auth.passwordResetOtp.toast.resendFailed');
       setError(message);
       Toast.show({
         type: 'error',
-        text1: 'Resend failed',
+        text1: t('auth.passwordResetOtp.toast.resendFailedTitle'),
         text2: message,
       });
     } finally {
@@ -314,11 +320,16 @@ const PasswordResetOTPScreen: React.FC = () => {
               <View style={styles.heroContent}>
                 <View style={styles.heroBadge}>
                   <Feather name="shield" size={16} color={colors.white} />
-                  <Text style={styles.heroBadgeText}>Reset Password</Text>
+                  <Text style={styles.heroBadgeText}>
+                    {t('auth.passwordResetOtp.badge')}
+                  </Text>
                 </View>
-                <Text style={styles.heroTitle}>Enter verification code</Text>
+                <Text style={styles.heroTitle}>{t('auth.passwordResetOtp.title')}</Text>
                 <Text style={styles.heroSubtitle}>
-                  We've sent a 6-digit code to {phoneNumber || 'your phone'}
+                  {t('auth.passwordResetOtp.subtitle', {
+                    phoneNumber:
+                      phoneNumber || t('auth.passwordResetOtp.yourPhone'),
+                  })}
                 </Text>
               </View>
             </Animated.View>
@@ -348,9 +359,11 @@ const PasswordResetOTPScreen: React.FC = () => {
                 ]}
                 resizeMode="contain"
               />
-              <Text style={styles.heading}>Verify OTP</Text>
+              <Text style={styles.heading}>{t('auth.passwordResetOtp.heading')}</Text>
               <Text style={styles.subheading}>
-                Enter the 6-digit code sent to {phoneNumber || 'your phone'}
+                {t('auth.passwordResetOtp.enterCode', {
+                  phoneNumber: phoneNumber || t('auth.passwordResetOtp.yourPhone'),
+                })}
               </Text>
 
               <View style={styles.otpContainer}>
@@ -397,27 +410,37 @@ const PasswordResetOTPScreen: React.FC = () => {
                   {submitting ? (
                     <View style={styles.buttonContent}>
                       <ActivityIndicator color={colors.white} />
-                      <Text style={styles.buttonText}>Verifying...</Text>
+                      <Text style={styles.buttonText}>
+                        {t('auth.passwordResetOtp.verifying')}
+                      </Text>
                     </View>
                   ) : (
-                    <Text style={styles.buttonText}>Verify</Text>
+                    <Text style={styles.buttonText}>
+                      {t('auth.passwordResetOtp.verify')}
+                    </Text>
                   )}
                 </LinearGradient>
               </TouchableOpacity>
 
               <View style={styles.resendContainer}>
-                <Text style={styles.resendText}>Didn't receive the code? </Text>
+                <Text style={styles.resendText}>
+                  {t('auth.passwordResetOtp.didntReceive')}
+                </Text>
                 {canResend ? (
                   <TouchableOpacity
                     onPress={handleResendOtp}
                     disabled={resending}
                     style={styles.resendButton}>
                     <Text style={styles.resendButtonText}>
-                      {resending ? 'Sending...' : 'Resend OTP'}
+                      {resending
+                        ? t('auth.passwordResetOtp.resendLoading')
+                        : t('auth.passwordResetOtp.resend')}
                     </Text>
                   </TouchableOpacity>
                 ) : (
-                  <Text style={styles.timerText}>Resend in {timer}s</Text>
+                  <Text style={styles.timerText}>
+                    {t('auth.passwordResetOtp.resendIn', {seconds: timer})}
+                  </Text>
                 )}
               </View>
             </View>
@@ -428,7 +451,7 @@ const PasswordResetOTPScreen: React.FC = () => {
           visible={submitting}
           overlay
           showIcon={false}
-          message="Verifying OTP..."
+          message={t('auth.passwordResetOtp.verifyingMessage')}
         />
       </LinearGradient>
     </SafeAreaView>

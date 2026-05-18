@@ -5,7 +5,6 @@ import {
   StyleSheet,
   ScrollView,
   TouchableOpacity,
-  Image,
   Alert,
 } from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
@@ -23,7 +22,6 @@ import colors from '../theme/colors';
 import {MainStackParamList} from '../types';
 import {useCurrentUser} from '../hooks/useCurrentUser';
 import {useAuth} from '../context/AuthContext';
-import {resolveAssetUrl} from '../utils/media';
 
 // ProfileScreen is in BottomTabNavigator, need to navigate to drawer screens
 type ProfileScreenNavigationProp = NativeStackNavigationProp<
@@ -53,14 +51,6 @@ const ProfileScreen: React.FC = () => {
   const openDrawer = useCallback(() => {
     navigation.dispatch(DrawerActions.openDrawer());
   }, [navigation]);
-
-  const handleAvatarPress = useCallback(() => {
-    Toast.show({
-      type: 'info',
-      text1: t('common.loading'),
-      text2: t('aboutMe.avatarUpdated', 'Avatar update coming soon'),
-    });
-  }, [t]);
 
   const handleAboutMe = () => {
     try {
@@ -122,6 +112,24 @@ const ProfileScreen: React.FC = () => {
       navigation.navigate('CategoriesList');
     } catch (error) {
       navigation.dispatch(CommonActions.navigate({name: 'CategoriesList'}));
+    }
+  };
+
+  const handlePrivacyPolicy = () => {
+    try {
+      // @ts-ignore - drawer stack screen from tab
+      navigation.navigate('PrivacyPolicyScreen');
+    } catch (error) {
+      navigation.dispatch(CommonActions.navigate({name: 'PrivacyPolicyScreen'}));
+    }
+  };
+
+  const handleTermsConditions = () => {
+    try {
+      // @ts-ignore
+      navigation.navigate('TermsConditionsScreen');
+    } catch (error) {
+      navigation.dispatch(CommonActions.navigate({name: 'TermsConditionsScreen'}));
     }
   };
 
@@ -218,7 +226,6 @@ const ProfileScreen: React.FC = () => {
     },
   ];
 
-  const avatarUri = resolveAssetUrl(currentUser?.avatarUrl);
   const userName = currentUser?.name || 'User';
   const userEmail = currentUser?.email || '';
 
@@ -251,10 +258,13 @@ const ProfileScreen: React.FC = () => {
         showsVerticalScrollIndicator={false}>
         {/* Hero Header */}
         <LinearGradient
-          colors={[palette.primary, palette.secondary]}
+          colors={[colors.gradientStart, colors.gradientMiddle, colors.gradientEnd]}
           start={{x: 0, y: 0}}
           end={{x: 1, y: 1}}
           style={styles.hero}>
+          <View style={styles.heroDecoration} />
+          <View style={styles.heroDecorationSmall} />
+
           <View style={[styles.heroTopRow, isRTL && styles.heroTopRowRTL]}>
             <TouchableOpacity
               onPress={openDrawer}
@@ -271,35 +281,31 @@ const ProfileScreen: React.FC = () => {
               onPress={handleAboutMe}
               style={styles.heroIconButton}
               hitSlop={{top: 10, bottom: 10, left: 10, right: 10}}>
-              <Feather name="edit-3" size={22} color={colors.white} />
+              <Feather name="settings" size={20} color={colors.white} />
             </TouchableOpacity>
           </View>
 
           <View style={styles.heroContent}>
-            <TouchableOpacity
-              onPress={handleAvatarPress}
-              activeOpacity={0.85}
-              style={styles.avatarContainer}>
-              {avatarUri ? (
-                <Image source={{uri: avatarUri}} style={styles.avatar} resizeMode="cover" />
-              ) : (
-                <View style={styles.avatarPlaceholder}>
-                  <Feather name="user" size={42} color="rgba(255,255,255,0.85)" />
-                </View>
-              )}
-              <View style={[styles.cameraBadge, isRTL && styles.cameraBadgeRTL]}>
-                <Feather name="camera" size={14} color={colors.white} />
+            <View style={[styles.heroInfoRow, isRTL && styles.heroInfoRowRTL]}>
+              <View style={styles.initialsCircle}>
+                <Text style={styles.initialsText}>
+                  {userName.charAt(0).toUpperCase()}
+                </Text>
               </View>
-            </TouchableOpacity>
-
-            <Text style={styles.userName} numberOfLines={1}>
-              {userName}
-            </Text>
-            {!!userEmail && (
-              <Text style={styles.userEmail} numberOfLines={1}>
-                {userEmail}
-              </Text>
-            )}
+              <View style={[styles.heroTextBlock, isRTL && styles.heroTextBlockRTL]}>
+                <Text style={[styles.userName, isRTL && styles.userNameRTL]} numberOfLines={1}>
+                  {userName}
+                </Text>
+                {!!userEmail && (
+                  <View style={[styles.emailRow, isRTL && styles.emailRowRTL]}>
+                    <Feather name="mail" size={13} color="rgba(255,255,255,0.6)" />
+                    <Text style={[styles.userEmail, isRTL && styles.userEmailRTL]} numberOfLines={1}>
+                      {userEmail}
+                    </Text>
+                  </View>
+                )}
+              </View>
+            </View>
           </View>
         </LinearGradient>
 
@@ -328,6 +334,40 @@ const ProfileScreen: React.FC = () => {
           {/* Spacer to center last row like the reference */}
           <View style={[styles.gridItem, styles.gridItemSpacer]} />
         </View>
+
+        <View style={styles.legalSection}>
+          <Text style={[styles.legalSectionTitle, isRTL && styles.legalSectionTitleRTL]}>
+            {t('aboutMe.legalSection')}
+          </Text>
+          <TouchableOpacity
+            style={[styles.legalButton, isRTL && styles.legalButtonRTL]}
+            onPress={handlePrivacyPolicy}
+            activeOpacity={0.85}>
+            <Icon name="privacy-tip" size={22} color={palette.primary} />
+            <Text style={[styles.legalButtonLabel, isRTL && styles.legalButtonLabelRTL]}>
+              {t('aboutMe.openPrivacyPolicy')}
+            </Text>
+            <Icon
+              name={isRTL ? 'chevron-left' : 'chevron-right'}
+              size={22}
+              color={palette.textSecondary}
+            />
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={[styles.legalButton, isRTL && styles.legalButtonRTL]}
+            onPress={handleTermsConditions}
+            activeOpacity={0.85}>
+            <Icon name="gavel" size={22} color={palette.primary} />
+            <Text style={[styles.legalButtonLabel, isRTL && styles.legalButtonLabelRTL]}>
+              {t('aboutMe.openTermsConditions')}
+            </Text>
+            <Icon
+              name={isRTL ? 'chevron-left' : 'chevron-right'}
+              size={22}
+              color={palette.textSecondary}
+            />
+          </TouchableOpacity>
+        </View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -347,18 +387,37 @@ const createStyles = (theme: AppTheme, isRTL: boolean) => {
       paddingBottom: 24,
     },
     hero: {
-      paddingTop: 12,
-      paddingBottom: 22,
-      borderBottomLeftRadius: 22,
-      borderBottomRightRadius: 22,
+      paddingTop: 14,
+      paddingBottom: 26,
+      borderBottomLeftRadius: 28,
+      borderBottomRightRadius: 28,
       overflow: 'hidden',
+      position: 'relative',
+    },
+    heroDecoration: {
+      position: 'absolute',
+      top: -40,
+      right: -30,
+      width: 140,
+      height: 140,
+      borderRadius: 70,
+      backgroundColor: 'rgba(255,255,255,0.06)',
+    },
+    heroDecorationSmall: {
+      position: 'absolute',
+      bottom: -20,
+      left: -20,
+      width: 90,
+      height: 90,
+      borderRadius: 45,
+      backgroundColor: 'rgba(255,255,255,0.04)',
     },
     heroTopRow: {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
       paddingHorizontal: 16,
-      marginBottom: 10,
+      marginBottom: 16,
     },
     heroTopRowRTL: {
       flexDirection: 'row-reverse',
@@ -367,68 +426,73 @@ const createStyles = (theme: AppTheme, isRTL: boolean) => {
       fontSize: 18,
       fontWeight: '800',
       color: colors.white,
+      letterSpacing: 0.3,
     },
     heroIconButton: {
       width: 40,
       height: 40,
       borderRadius: 20,
-      backgroundColor: 'rgba(255,255,255,0.16)',
+      backgroundColor: 'rgba(255,255,255,0.14)',
       alignItems: 'center',
       justifyContent: 'center',
     },
     heroContent: {
+      paddingHorizontal: 20,
+    },
+    heroInfoRow: {
+      flexDirection: 'row',
       alignItems: 'center',
-      paddingTop: 6,
+      gap: 16,
     },
-    avatarContainer: {
-      position: 'relative',
-      marginTop: 8,
-      marginBottom: 12,
+    heroInfoRowRTL: {
+      flexDirection: 'row-reverse',
     },
-    avatar: {
-      width: 104,
-      height: 104,
-      borderRadius: 52,
-      borderWidth: 4,
-      borderColor: 'rgba(255,255,255,0.85)',
-    },
-    avatarPlaceholder: {
-      width: 104,
-      height: 104,
-      borderRadius: 52,
-      backgroundColor: 'rgba(255,255,255,0.18)',
+    initialsCircle: {
+      width: 64,
+      height: 64,
+      borderRadius: 32,
+      backgroundColor: 'rgba(255,255,255,0.2)',
+      borderWidth: 2.5,
+      borderColor: 'rgba(255,255,255,0.5)',
+      alignItems: 'center',
       justifyContent: 'center',
-      alignItems: 'center',
-      borderWidth: 4,
-      borderColor: 'rgba(255,255,255,0.85)',
     },
-    cameraBadge: {
-      position: 'absolute',
-      bottom: 4,
-      right: 4,
-      width: 36,
-      height: 36,
-      borderRadius: 18,
-      backgroundColor: 'rgba(0,0,0,0.22)',
-      justifyContent: 'center',
-      alignItems: 'center',
-      borderWidth: 3,
-      borderColor: 'rgba(255,255,255,0.85)',
-    },
-    cameraBadgeRTL: {
-      right: undefined,
-      left: 4,
-    },
-    userName: {
-      fontSize: 22,
+    initialsText: {
+      fontSize: 26,
       fontWeight: '800',
       color: colors.white,
-      marginBottom: 4,
+    },
+    heroTextBlock: {
+      flex: 1,
+    },
+    heroTextBlockRTL: {
+      alignItems: 'flex-end',
+    },
+    userName: {
+      fontSize: 20,
+      fontWeight: '800',
+      color: colors.white,
+      marginBottom: 6,
+      letterSpacing: 0.2,
+    },
+    userNameRTL: {
+      textAlign: 'right',
+    },
+    emailRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 6,
+    },
+    emailRowRTL: {
+      flexDirection: 'row-reverse',
     },
     userEmail: {
-      fontSize: 15,
-      color: 'rgba(255,255,255,0.88)',
-      fontWeight: '400',
+      fontSize: 13,
+      color: 'rgba(255,255,255,0.75)',
+      fontWeight: '500',
+    },
+    userEmailRTL: {
+      textAlign: 'right',
     },
     grid: {
       paddingHorizontal: 16,
@@ -474,6 +538,52 @@ const createStyles = (theme: AppTheme, isRTL: boolean) => {
       fontWeight: '700',
       color: palette.text,
       textAlign: 'center',
+    },
+    legalSection: {
+      marginTop: 8,
+      paddingHorizontal: 16,
+      paddingBottom: 8,
+      gap: 10,
+    },
+    legalSectionTitle: {
+      fontSize: 14,
+      fontWeight: '800',
+      color: palette.textSecondary,
+      marginBottom: 4,
+      letterSpacing: 0.2,
+      textAlign: 'left',
+    },
+    legalSectionTitleRTL: {
+      textAlign: 'right',
+    },
+    legalButton: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 12,
+      backgroundColor: palette.surface,
+      borderRadius: 14,
+      borderWidth: 1,
+      borderColor: theme.name === 'dark' ? palette.border : 'rgba(0,0,0,0.08)',
+      paddingVertical: 14,
+      paddingHorizontal: 16,
+      shadowColor: colors.shadow,
+      shadowOffset: {width: 0, height: 4},
+      shadowOpacity: theme.name === 'dark' ? 0.2 : 0.06,
+      shadowRadius: 10,
+      elevation: 2,
+    },
+    legalButtonRTL: {
+      flexDirection: 'row-reverse',
+    },
+    legalButtonLabel: {
+      flex: 1,
+      fontSize: 15,
+      fontWeight: '700',
+      color: palette.text,
+      textAlign: 'left',
+    },
+    legalButtonLabelRTL: {
+      textAlign: 'right',
     },
   });
 };

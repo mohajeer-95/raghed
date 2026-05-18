@@ -69,6 +69,7 @@ const BannerCarousel: React.FC<BannerCarouselProps> = ({
   }, [banners.length, autoSlideInterval]);
 
   const handleBannerPress = (banner: Banner) => {
+    console.log('banner', banner);
     onBannerPress?.(banner.id);
   };
 

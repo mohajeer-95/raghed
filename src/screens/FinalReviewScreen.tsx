@@ -69,16 +69,31 @@ const FinalReviewScreen: React.FC = () => {
     [cartItems],
   );
 
+  const normalizeDisplayText = (value: unknown, fallback = ''): string => {
+    if (typeof value !== 'string') {
+      return fallback;
+    }
+    const trimmed = value.trim();
+    return trimmed.length > 0 ? trimmed : fallback;
+  };
+
   const loadCards = useCallback(async (isRefresh = false) => {
     if (!isRefresh) {
       setLoadingCards(true);
     }
     try {
       const list = await creditCardService.list();
-      setCards(list);
+      const normalizedCards: Card[] = list.map((card, index) => ({
+        ...card,
+        brand: normalizeDisplayText(card.brand, 'Card'),
+        last4: normalizeDisplayText(card.last4, String(index + 1).padStart(4, '0')),
+        holder: normalizeDisplayText(card.holder, undefined as unknown as string),
+      }));
+      setCards(normalizedCards);
       // If no card selected and we have cards, select the first/default one
-      if (!selectedCard && list.length > 0) {
-        const defaultCard = list.find(c => (c as any).is_default === 1) || list[0];
+      if (!selectedCard && normalizedCards.length > 0) {
+        const defaultCard =
+          normalizedCards.find(c => (c as any).is_default === 1) || normalizedCards[0];
         setSelectedCard(defaultCard);
       }
     } catch (error: any) {
@@ -100,8 +115,8 @@ const FinalReviewScreen: React.FC = () => {
       const list = await addressService.list();
       const normalizedAddresses: Address[] = list.map(addr => ({
         id: String(addr.id),
-        label: addr.label || addr.name || 'Address',
-        details: addr.details || addr.address || '',
+        label: normalizeDisplayText(addr.label, normalizeDisplayText(addr.name, 'Address')),
+        details: normalizeDisplayText(addr.details, normalizeDisplayText(addr.address, 'No details')),
       }));
       setAddresses(normalizedAddresses);
       // If no address selected and we have addresses, select the first/default one
@@ -367,6 +382,7 @@ const FinalReviewScreen: React.FC = () => {
           totals={totals}
           address={selectedAddress}
           card={selectedCard}
+          showCard={true}
           deliverySlot={deliverySlot}
           onCardPress={handleCardPress}
           onAddressPress={handleAddressPress}
@@ -430,7 +446,7 @@ const FinalReviewScreen: React.FC = () => {
                       styles.cardOption,
                       {
                         backgroundColor:
-                          selectedCard?.id === item.id ? `${palette.primary}12` : palette.background,
+                          selectedCard?.id === item.id ? palette.primary : palette.background,
                         borderColor:
                           selectedCard?.id === item.id ? palette.primary : palette.border,
                       },
@@ -442,30 +458,45 @@ const FinalReviewScreen: React.FC = () => {
                           <Icon
                             name="credit-card"
                             size={20}
-                            color={selectedCard?.id === item.id ? palette.primary : palette.textSecondary}
+                            color={selectedCard?.id === item.id ? palette.surface : palette.textSecondary}
                           />
-                          <Text
-                            style={[
-                              styles.cardOptionBrand,
-                              {
-                                color: selectedCard?.id === item.id ? palette.primary : palette.text,
-                              },
-                            ]}>
-                            {item.brand} •••• {item.last4}
-                          </Text>
+                          {(() => {
+                            const cardTitle = normalizeDisplayText(
+                              item.brand,
+                              normalizeDisplayText(item.holder, 'Card'),
+                            );
+                            const cardLast4 = normalizeDisplayText(item.last4, '----');
+                            return (
+                              <Text
+                                style={[
+                                  styles.cardOptionBrand,
+                                  {
+                                    color:
+                                      selectedCard?.id === item.id ? palette.surface : palette.text,
+                                  },
+                                ]}>
+                                {cardTitle} •••• {cardLast4}
+                              </Text>
+                            );
+                          })()}
                         </View>
                         {item.holder && (
                           <Text
                             style={[
                               styles.cardOptionHolder,
-                              {color: palette.textSecondary},
+                              {
+                                color:
+                                  selectedCard?.id === item.id
+                                    ? `${palette.surface}D9`
+                                    : palette.textSecondary,
+                              },
                             ]}>
                             {item.holder}
                           </Text>
                         )}
                       </View>
                       {selectedCard?.id === item.id && (
-                        <Icon name="check-circle" size={24} color={palette.primary} />
+                        <Icon name="check-circle" size={24} color={palette.surface} />
                       )}
                     </View>
                   </TouchableOpacity>
@@ -536,7 +567,7 @@ const FinalReviewScreen: React.FC = () => {
                       {
                         backgroundColor:
                           selectedAddress?.id === item.id
-                            ? `${palette.primary}12`
+                            ? palette.primary
                             : palette.background,
                         borderColor:
                           selectedAddress?.id === item.id ? palette.primary : palette.border,
@@ -556,7 +587,7 @@ const FinalReviewScreen: React.FC = () => {
                             size={20}
                             color={
                               selectedAddress?.id === item.id
-                                ? palette.primary
+                                ? palette.surface
                                 : palette.textSecondary
                             }
                           />
@@ -565,26 +596,29 @@ const FinalReviewScreen: React.FC = () => {
                               styles.addressOptionLabel,
                               {
                                 color:
-                                  selectedAddress?.id === item.id ? palette.primary : palette.text,
+                                  selectedAddress?.id === item.id ? palette.surface : palette.text,
                               },
                             ]}>
-                            {item.label}
+                            {normalizeDisplayText(item.label, 'Address')}
                           </Text>
                         </View>
                         <Text
                           style={[
                             styles.addressOptionDetails,
                             {
-                              color: palette.textSecondary,
+                              color:
+                                selectedAddress?.id === item.id
+                                  ? `${palette.surface}D9`
+                                  : palette.textSecondary,
                               marginLeft: isRTL ? 0 : 30,
                               marginRight: isRTL ? 30 : 0,
                             },
                           ]}>
-                          {item.details}
+                          {normalizeDisplayText(item.details, 'No details')}
                         </Text>
                       </View>
                       {selectedAddress?.id === item.id && (
-                        <Icon name="check-circle" size={24} color={palette.primary} />
+                        <Icon name="check-circle" size={24} color={palette.surface} />
                       )}
                     </View>
                   </TouchableOpacity>

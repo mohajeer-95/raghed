@@ -23,6 +23,8 @@ import AddEditCreditCardScreen from '../screens/AddEditCreditCardScreen';
 import CheckoutScreen from '../screens/CheckoutScreen';
 import FinalReviewScreen from '../screens/FinalReviewScreen';
 import TrackOrderScreen from '../screens/TrackOrderScreen';
+import PrivacyPolicyScreen from '../screens/PrivacyPolicyScreen';
+import TermsConditionsScreen from '../screens/TermsConditionsScreen';
 import {useTheme} from '../context/ThemeContext';
 import {useLanguage} from '../context/LanguageContext';
 import colors from '../theme/colors';
@@ -241,6 +243,25 @@ const DrawerNavigator: React.FC = () => {
           drawerItemStyle: {display: 'none'},
         }}
       />
+      <Drawer.Screen
+        name="PrivacyPolicyScreen"
+        component={PrivacyPolicyScreen}
+        options={{
+          title: 'Privacy Policy',
+          drawerItemStyle: {display: 'none'},
+          headerShown: false,
+        }}
+      />
+      <Drawer.Screen
+        name="TermsConditionsScreen"
+        component={TermsConditionsScreen}
+        options={{
+          title: 'Terms & Conditions',
+          drawerItemStyle: {display: 'none'},
+          headerShown: false,
+        }}
+      />
+
     </Drawer.Navigator>
   );
 };

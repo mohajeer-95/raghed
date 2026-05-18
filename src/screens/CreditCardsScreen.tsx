@@ -4,6 +4,7 @@ import {SafeAreaView} from 'react-native-safe-area-context';
 import {NavigationProp, RouteProp, useNavigation, useRoute} from '@react-navigation/native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import {useTheme} from '../context/ThemeContext';
+import {useTranslation} from 'react-i18next';
 import {AppTheme} from '../theme/themes';
 import colors from '../theme/colors';
 import {creditCardService} from '../services/creditCards';
@@ -14,6 +15,7 @@ import {CreditCardsListSkeleton} from '../components/ecommerce/SkeletonLoader';
 type RouteProps = RouteProp<MainStackParamList, 'CreditCards'>;
 
 const CreditCardsScreen: React.FC = () => {
+  const {t} = useTranslation();
   const navigation = useNavigation<NavigationProp<MainStackParamList>>();
   const route = useRoute<RouteProps>();
   const {theme} = useTheme();
@@ -53,8 +55,8 @@ const CreditCardsScreen: React.FC = () => {
     } catch (error: any) {
       Toast.show({
         type: 'error',
-        text1: 'Failed to load cards',
-        text2: error?.message || 'Please try again',
+        text1: t('creditCardsScreen.toast.loadFailed'),
+        text2: error?.message || t('common.toast.pleaseTryAgain'),
       });
     } finally {
       setLoading(false);
@@ -104,7 +106,7 @@ const CreditCardsScreen: React.FC = () => {
         <TouchableOpacity onPress={handleBack} style={styles.backButton}>
           <Icon name="arrow-back" size={24} color={palette.text} />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Payment Methods</Text>
+        <Text style={styles.headerTitle}>{t('creditCardsScreen.title')}</Text>
         <TouchableOpacity onPress={handleAddCard} style={styles.headerAddButton}>
           <Icon name="add" size={24} color={palette.primary} />
         </TouchableOpacity>
@@ -126,16 +128,16 @@ const CreditCardsScreen: React.FC = () => {
         ) : cards.length === 0 ? (
           <View style={styles.emptyContainer}>
             <Icon name="credit-card" size={64} color={palette.textSecondary} />
-            <Text style={styles.emptyTitle}>No cards saved</Text>
+            <Text style={styles.emptyTitle}>{t('creditCardsScreen.emptyTitle')}</Text>
             <Text style={styles.emptyText}>
-              Add a payment method to make checkout faster
+              {t('creditCardsScreen.emptySubtitle')}
             </Text>
             <TouchableOpacity
               style={styles.addButtonLarge}
               onPress={handleAddCard}
               activeOpacity={0.7}>
               <Icon name="add" size={20} color={colors.white} />
-              <Text style={styles.addButtonText}>Add Card</Text>
+              <Text style={styles.addButtonText}>{t('creditCardsScreen.addCard')}</Text>
             </TouchableOpacity>
           </View>
         ) : (
@@ -178,7 +180,7 @@ const CreditCardsScreen: React.FC = () => {
                     ) : null}
                     {card.expiry_date ? (
                       <Text style={[styles.cardExpiry, {color: palette.textSecondary}]}>
-                        Expires {formatExpiry(card.expiry_date)}
+                        {t('creditCardsScreen.expires')} {formatExpiry(card.expiry_date)}
                       </Text>
                     ) : null}
                   </View>
@@ -207,31 +209,33 @@ const CreditCardsScreen: React.FC = () => {
                       }
                       hitSlop={{top: 10, bottom: 10, left: 10, right: 10}}
                       style={styles.editButton}>
-                      <Icon name="edit" size={20} color={palette.text} />
                     </TouchableOpacity>
                     <TouchableOpacity
                       onPress={async () => {
                         // TODO: Implement delete functionality
                         Alert.alert(
-                          'Delete Card',
-                          'Are you sure you want to delete this payment method?',
+                          t('creditCardsScreen.deleteDialog.title'),
+                          t('creditCardsScreen.deleteDialog.message'),
                           [
-                            {text: 'Cancel', style: 'cancel'},
+                            {text: t('common.cancel'), style: 'cancel'},
                             {
-                              text: 'Delete',
+                              text: t('common.delete'),
                               style: 'destructive',
                               onPress: async () => {
                                 try {
                                   // await creditCardService.delete(card.id);
-                                  Toast.show({type: 'success', text1: 'Card deleted'});
+                                  Toast.show({
+                                    type: 'success',
+                                    text1: t('creditCardsScreen.toast.deleted'),
+                                  });
                                   // Reload cards
                                   const list = await creditCardService.list();
                                   setCards(list);
                                 } catch (error: any) {
                                   Toast.show({
                                     type: 'error',
-                                    text1: 'Failed to delete card',
-                                    text2: error?.message || 'Please try again',
+                                    text1: t('creditCardsScreen.toast.deleteFailed'),
+                                    text2: error?.message || t('common.toast.pleaseTryAgain'),
                                   });
                                 }
                               },

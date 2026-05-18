@@ -14,6 +14,7 @@ import {SafeAreaView} from 'react-native-safe-area-context';
 import {NavigationProp, RouteProp, useNavigation, useRoute} from '@react-navigation/native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import Toast from 'react-native-toast-message';
+import {useTranslation} from 'react-i18next';
 import {useTheme} from '../context/ThemeContext';
 import {useLanguage} from '../context/LanguageContext';
 import {MainStackParamList} from '../types';
@@ -92,6 +93,7 @@ const validateCardNumber = (cardNumber: string): boolean => {
 };
 
 const AddEditCreditCardScreen: React.FC = () => {
+  const {t} = useTranslation();
   const navigation = useNavigation<NavigationProp<MainStackParamList>>();
   const route = useRoute<RouteProps>();
   const {theme} = useTheme();
@@ -143,22 +145,22 @@ const AddEditCreditCardScreen: React.FC = () => {
   const validate = () => {
     const next: Record<string, string> = {};
     if (!form.name.trim()) {
-      next.name = 'Name is required';
+      next.name = t('creditCardForm.validation.nameRequired');
     }
     if (!form.card_number.trim()) {
-      next.card_number = 'Card number is required';
+      next.card_number = t('creditCardForm.validation.cardNumberRequired');
     } else {
       const cleaned = form.card_number.replace(/\s/g, '');
       if (cleaned.length < 13 || cleaned.length > 19) {
-        next.card_number = 'Card number must be 13-19 digits';
+        next.card_number = t('creditCardForm.validation.cardNumberLength');
       } else if (!validateCardNumber(form.card_number)) {
-        next.card_number = 'Invalid card number';
+        next.card_number = t('creditCardForm.validation.cardNumberInvalid');
       }
     }
     if (!form.expiry_date.trim()) {
-      next.expiry_date = 'Expiry date is required';
+      next.expiry_date = t('creditCardForm.validation.expiryRequired');
     } else if (!validateExpiryDate(form.expiry_date)) {
-      next.expiry_date = 'Invalid or expired date';
+      next.expiry_date = t('creditCardForm.validation.expiryInvalid');
     }
     setErrors(next);
     return Object.keys(next).length === 0;
@@ -208,7 +210,10 @@ const AddEditCreditCardScreen: React.FC = () => {
       });
       Toast.show({
         type: 'success',
-        text1: mode === 'add' ? 'Card added' : 'Card updated',
+        text1:
+          mode === 'add'
+            ? t('creditCardForm.toast.added')
+            : t('creditCardForm.toast.updated'),
       });
     } catch (error: any) {
       const serverErrors =
@@ -218,10 +223,10 @@ const AddEditCreditCardScreen: React.FC = () => {
         (serverErrors && Array.isArray(serverErrors) && serverErrors[0]) ||
         error?.response?.data?.message ||
         error?.message ||
-        'Please try again';
+        t('common.toast.pleaseTryAgain');
       Toast.show({
         type: 'error',
-        text1: 'Save failed',
+        text1: t('creditCardForm.toast.saveFailed'),
         text2: String(message),
       });
     } finally {
@@ -294,7 +299,9 @@ const AddEditCreditCardScreen: React.FC = () => {
           <Icon name="arrow-back" size={24} color={palette.text} />
         </TouchableOpacity>
         <Text style={[styles.headerTitle, {color: palette.text}]}>
-          {mode === 'add' ? 'Add Credit Card' : 'Edit Credit Card'}
+          {mode === 'add'
+            ? t('creditCardForm.screenTitle.add')
+            : t('creditCardForm.screenTitle.edit')}
         </Text>
         <View style={styles.placeholder} />
       </View>
@@ -306,12 +313,14 @@ const AddEditCreditCardScreen: React.FC = () => {
         {/* Header Section */}
         <View style={styles.headerSection}>
         <Text style={[styles.title, {color: palette.text}]}>
-            {mode === 'add' ? 'Add Payment Method' : 'Edit Payment Method'}
+            {mode === 'add'
+              ? t('creditCardForm.title.add')
+              : t('creditCardForm.title.edit')}
           </Text>
           <Text style={[styles.subtitle, {color: palette.textSecondary}]}>
             {mode === 'add'
-              ? 'Enter your card details securely'
-              : 'Update your card information'}
+              ? t('creditCardForm.subtitle.add')
+              : t('creditCardForm.subtitle.edit')}
           </Text>
         </View>
 
@@ -319,7 +328,7 @@ const AddEditCreditCardScreen: React.FC = () => {
         <View style={[styles.securityBadge, {backgroundColor: `${palette.success}15`}]}>
           <Icon name="lock" size={16} color={palette.success} />
           <Text style={[styles.securityText, {color: palette.success}]}>
-            Secure payment • Your data is encrypted
+            {t('creditCardForm.securityBadge')}
         </Text>
         </View>
 
@@ -327,7 +336,9 @@ const AddEditCreditCardScreen: React.FC = () => {
         <View style={styles.formSection}>
           {/* Name on Card */}
         <View style={styles.field}>
-            <Text style={[styles.label, {color: palette.text}]}>Name on Card</Text>
+            <Text style={[styles.label, {color: palette.text}]}>
+              {t('creditCardForm.fields.nameOnCard')}
+            </Text>
             <View style={inputStyle('name', !!errors.name)}>
               <Icon name="person" size={20} color={palette.textSecondary} style={iconStyle} />
           <TextInput
@@ -336,7 +347,7 @@ const AddEditCreditCardScreen: React.FC = () => {
             onChangeText={text => handleChange('name', text)}
                 onFocus={() => setFocusedField('name')}
                 onBlur={() => setFocusedField(null)}
-            placeholder="John Doe"
+            placeholder={t('creditCardForm.placeholders.nameOnCard')}
             placeholderTextColor={palette.textSecondary}
                 autoCapitalize="words"
           />
@@ -351,7 +362,9 @@ const AddEditCreditCardScreen: React.FC = () => {
 
           {/* Card Number */}
         <View style={styles.field}>
-            <Text style={[styles.label, {color: palette.text}]}>Card Number</Text>
+            <Text style={[styles.label, {color: palette.text}]}>
+              {t('creditCardForm.fields.cardNumber')}
+            </Text>
             <View style={inputStyle('card_number', !!errors.card_number)}>
               <Icon name="credit-card" size={20} color={palette.textSecondary} style={iconStyle} />
           <TextInput
@@ -386,7 +399,9 @@ const AddEditCreditCardScreen: React.FC = () => {
 
           {/* Expiry Date */}
         <View style={styles.field}>
-            <Text style={[styles.label, {color: palette.text}]}>Expiry Date</Text>
+            <Text style={[styles.label, {color: palette.text}]}>
+              {t('creditCardForm.fields.expiryDate')}
+            </Text>
             <View style={inputStyle('expiry_date', !!errors.expiry_date)}>
               <Icon name="calendar-today" size={20} color={palette.textSecondary} style={iconStyle} />
           <TextInput
@@ -415,9 +430,11 @@ const AddEditCreditCardScreen: React.FC = () => {
             <View style={styles.switchContent}>
               <Icon name="star" size={20} color={palette.primary} style={styles.switchIcon} />
               <View>
-                <Text style={[styles.switchLabel, {color: palette.text}]}>Set as default</Text>
+                <Text style={[styles.switchLabel, {color: palette.text}]}>
+                  {t('creditCardForm.defaultToggle.label')}
+                </Text>
                 <Text style={[styles.switchSubtext, {color: palette.textSecondary}]}>
-                  Use this card for future payments
+                  {t('creditCardForm.defaultToggle.hint')}
                 </Text>
               </View>
             </View>
@@ -447,7 +464,9 @@ const AddEditCreditCardScreen: React.FC = () => {
             onPress={handleBack}
             disabled={submitting}
             activeOpacity={0.7}>
-            <Text style={[styles.buttonSecondaryText, {color: palette.text}]}>Cancel</Text>
+            <Text style={[styles.buttonSecondaryText, {color: palette.text}]}>
+              {t('common.cancel')}
+            </Text>
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -467,7 +486,9 @@ const AddEditCreditCardScreen: React.FC = () => {
               <>
                 <Icon name="check-circle" size={20} color={palette.surface} />
                 <Text style={[styles.buttonPrimaryText, {color: palette.surface}]}>
-                {mode === 'add' ? 'Save Card' : 'Update Card'}
+                {mode === 'add'
+                  ? t('creditCardForm.actions.save')
+                  : t('creditCardForm.actions.update')}
               </Text>
               </>
             )}

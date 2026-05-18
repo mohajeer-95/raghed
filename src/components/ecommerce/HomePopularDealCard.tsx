@@ -1,6 +1,7 @@
 import React, {useMemo} from 'react';
 import {Dimensions, Image, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
+import {useTranslation} from 'react-i18next';
 import {useLanguage} from '../../context/LanguageContext';
 import {useTheme} from '../../context/ThemeContext';
 import {AppTheme} from '../../theme/themes';
@@ -30,6 +31,7 @@ const HomePopularDealCard: React.FC<HomePopularDealCardProps> = ({
   onAddToCart,
   addingToCart = false,
 }) => {
+  const {t} = useTranslation();
   const {isRTL} = useLanguage();
   const {theme} = useTheme();
   const {formatFromSar} = useCurrency();
@@ -108,7 +110,11 @@ const HomePopularDealCard: React.FC<HomePopularDealCardProps> = ({
         ]}>
         <View style={styles.addBarContent}>
           <Icon name="shopping-bag" size={18} color={palette.primary} />
-          <Text style={styles.addText}>{addingToCart ? 'Adding…' : 'Add to cart'}</Text>
+          <Text style={styles.addText}>
+            {addingToCart
+              ? t('homePopularDealCard.adding')
+              : t('homePopularDealCard.addToCart')}
+          </Text>
         </View>
       </PressableFeedback>
     </PressableFeedback>

@@ -36,6 +36,7 @@
     "followDeviceAppearance": "اتباع مظهر الجهاز",
     "language": "اللغة",
     "selectLanguage": "اختر اللغة",
+    "languageOpenRageedHint": "اضغط على Rageed في القائمة لتغيير لغة التطبيق.",
     "english": "الإنجليزية",
     "arabic": "العربية",
     "logout": "تسجيل الخروج",
@@ -94,32 +95,19 @@
     "imagePickerError": "خطأ في اختيار الصورة",
     "failedToPickImage": "فشل اختيار الصورة",
     "loadingProfile": "جاري تحميل الملف الشخصي...",
-    "savingChanges": "جاري حفظ التغييرات..."
+    "savingChanges": "جاري حفظ التغييرات...",
+    "legalSection": "القانونية",
+    "openPrivacyPolicy": "سياسة الخصوصية",
+    "openTermsConditions": "الشروط والأحكام"
   },
-  "profile": {
-    "title": "الملف الشخصي",
-    "aboutMe": "حولي",
-    "myOrders": "طلباتي",
-    "myAddresses": "عناويني",
-    "paymentMethods": "طرق الدفع",
-    "transactions": "المعاملات",
-    "notifications": "الإشعارات",
-    "categories": "الأقسام",
-    "language": "اللغة",
-    "signOut": "تسجيل الخروج",
-    "signOutConfirm": "هل أنت متأكد أنك تريد تسجيل الخروج؟",
-    "signOutSuccess": {
-      "title": "تم تسجيل الخروج",
-      "message": "تم تسجيل الخروج بنجاح"
-    },
-    "signOutFailed": {
-      "title": "فشل تسجيل الخروج",
-      "message": "يرجى المحاولة مرة أخرى"
-    },
-    "languageChanged": {
-      "title": "تم تغيير اللغة",
-      "message": "تم تحديث لغة التطبيق"
-    }
+  "legal": {
+    "privacyTitle": "سياسة الخصوصية",
+    "termsTitle": "الشروط والأحكام",
+    "lastUpdated": "آخر تحديث: مايو 2026",
+    "loading": "جاري تحميل المستند...",
+    "back": "رجوع",
+    "retry": "إعادة المحاولة",
+    "loadError": "تعذر تحميل المستند."
   },
   "auth": {
     "login": {
@@ -227,6 +215,36 @@
       "referenceMissing": "مرجع OTP مفقود. يرجى التسجيل مرة أخرى.",
       "phoneMissing": "رقم الهاتف مفقود. يرجى التسجيل مرة أخرى."
     },
+    "passwordResetOtp": {
+      "badge": "إعادة تعيين كلمة المرور",
+      "title": "أدخل رمز التحقق",
+      "subtitle": "لقد أرسلنا رمزًا مكونًا من 6 أرقام إلى {{phoneNumber}}",
+      "heading": "التحقق من OTP",
+      "enterCode": "أدخل الرمز المكون من 6 أرقام المرسل إلى {{phoneNumber}}",
+      "yourPhone": "هاتفك",
+      "verify": "تحقق",
+      "verifying": "جاري التحقق...",
+      "verifyingMessage": "جاري التحقق من OTP...",
+      "didntReceive": "لم تستلم الرمز؟ ",
+      "resend": "إعادة إرسال OTP",
+      "resendLoading": "جاري الإرسال...",
+      "resendIn": "إعادة الإرسال خلال {{seconds}} ثانية",
+      "validation": {
+        "codeRequired": "يرجى إدخال رمز OTP المكون من 6 أرقام بالكامل.",
+        "referenceMissing": "مرجع OTP مفقود. يرجى إعادة إرسال الرمز.",
+        "resetTokenMissing": "رمز إعادة التعيين مفقود من استجابة الخادم."
+      },
+      "toast": {
+        "verifiedTitle": "تم التحقق من OTP",
+        "verifiedMessage": "قم بتعيين كلمة مرور جديدة للمتابعة.",
+        "verificationFailedTitle": "فشل التحقق",
+        "verificationFailed": "فشل التحقق من OTP",
+        "resentTitle": "تمت إعادة إرسال OTP",
+        "resentMessage": "يرجى التحقق من هاتفك للحصول على الرمز الجديد.",
+        "resendFailedTitle": "فشلت إعادة الإرسال",
+        "resendFailed": "فشلت إعادة إرسال OTP"
+      }
+    },
     "errors": {
       "networkError": "خطأ في الشبكة. يرجى التحقق من اتصالك بالإنترنت.",
       "serverError": "خطأ في الخادم. يرجى المحاولة مرة أخرى لاحقاً.",
@@ -277,6 +295,7 @@
     }
   },
   "home": {
+    "brandName": "رغيد",
     "searchPlaceholder": "البحث عن المنتجات…",
     "categories": "الفئات",
     "popularDeals": "العروض الشائعة",
@@ -373,6 +392,15 @@
   "product": {
     "errorTitle": "فشل تحميل المنتج",
     "errorSubtitle": "يرجى المحاولة مرة أخرى لاحقاً",
+    "loadingDetails": "جاري تحميل تفاصيل المنتج...",
+    "unitLabel": "الوحدة",
+    "approxPieces": "تقريباً 6-7 حبات",
+    "selectUnit": "اختر الوحدة",
+    "descriptionTitle": "الوصف",
+    "readMore": "قراءة المزيد",
+    "readLess": "عرض أقل",
+    "addToCart": "أضف إلى السلة",
+    "addingToCart": "جاري الإضافة...",
     "reviews": {
       "title": "التقييمات",
       "count": "{{count}} تقييم",
@@ -514,9 +542,168 @@
     "retry": "إعادة المحاولة",
     "info": "سيقوم التطبيق تلقائياً بالكشف عند استعادة اتصالك"
   },
+  "addressForm": {
+    "screenTitle": {
+      "add": "إضافة عنوان",
+      "edit": "تعديل العنوان"
+    },
+    "title": {
+      "add": "إضافة عنوان جديد",
+      "edit": "تعديل العنوان"
+    },
+    "subtitle": {
+      "add": "أدخل تفاصيل عنوان التوصيل",
+      "edit": "قم بتحديث معلومات العنوان"
+    },
+    "fields": {
+      "fullName": "الاسم الكامل",
+      "phoneNumber": "رقم الهاتف",
+      "address": "العنوان",
+      "city": "المدينة",
+      "country": "الدولة"
+    },
+    "placeholders": {
+      "fullName": "أدخل اسمك الكامل",
+      "address": "عنوان الشارع، المبنى، رقم الشقة",
+      "country": "الدولة",
+      "selectCity": "اختر المدينة"
+    },
+    "cityPicker": {
+      "title": "اختر المدينة",
+      "searchPlaceholder": "ابحث عن مدينة..."
+    },
+    "defaultToggle": {
+      "label": "تعيين كعنوان افتراضي",
+      "hint": "استخدم هذا العنوان للطلبات القادمة"
+    },
+    "actions": {
+      "save": "حفظ العنوان",
+      "update": "تحديث العنوان"
+    },
+    "validation": {
+      "nameRequired": "الاسم مطلوب",
+      "phoneRequired": "رقم الهاتف مطلوب",
+      "phoneInvalid": "أدخل رقم هاتف صحيح",
+      "addressRequired": "العنوان مطلوب",
+      "cityRequired": "المدينة مطلوبة",
+      "countryRequired": "الدولة مطلوبة"
+    },
+    "toast": {
+      "added": "تمت إضافة العنوان",
+      "updated": "تم تحديث العنوان",
+      "saveFailed": "فشل حفظ العنوان"
+    }
+  },
   "deliveryAddressPill": {
     "title": "عنوان التوصيل",
     "emptyText": "إضافة عنوان",
     "loadingText": "جاري التحميل…"
+  },
+  "search": {
+    "loading": "جاري البحث عن المنتجات...",
+    "empty": {
+      "title": "لا توجد منتجات",
+      "subtitle": "جرّب البحث بكلمات مختلفة"
+    },
+    "start": {
+      "title": "ابدأ البحث",
+      "subtitle": "ابحث عن منتجات أو فئات أو علامات تجارية"
+    },
+    "recentTitle": "عمليات البحث الأخيرة",
+    "clearAll": "مسح الكل"
+  },
+  "homePopularDealCard": {
+    "addToCart": "أضف إلى السلة",
+    "adding": "جاري الإضافة..."
+  },
+  "homeCategoryCard": {
+    "fresh": "طازج",
+    "organic": "عضوي"
+  },
+  "myOrders": {
+    "title": "طلباتي",
+    "loading": "جاري تحميل الطلبات...",
+    "itemSingular": "عنصر",
+    "itemPlural": "عناصر",
+    "notAvailable": "غير متوفر",
+    "emptyTitle": "لا توجد طلبات بعد",
+    "emptySubtitle": "سيظهر سجل طلباتك هنا بعد إتمام أول طلب"
+  },
+  "creditCardForm": {
+    "screenTitle": {
+      "add": "إضافة بطاقة ائتمانية",
+      "edit": "تعديل البطاقة الائتمانية"
+    },
+    "title": {
+      "add": "إضافة طريقة دفع",
+      "edit": "تعديل طريقة الدفع"
+    },
+    "subtitle": {
+      "add": "أدخل تفاصيل بطاقتك بشكل آمن",
+      "edit": "قم بتحديث معلومات بطاقتك"
+    },
+    "securityBadge": "دفع آمن - بياناتك مشفرة",
+    "fields": {
+      "nameOnCard": "الاسم على البطاقة",
+      "cardNumber": "رقم البطاقة",
+      "expiryDate": "تاريخ الانتهاء"
+    },
+    "placeholders": {
+      "nameOnCard": "محمد أحمد"
+    },
+    "defaultToggle": {
+      "label": "تعيين كافتراضي",
+      "hint": "استخدم هذه البطاقة للمدفوعات القادمة"
+    },
+    "actions": {
+      "save": "حفظ البطاقة",
+      "update": "تحديث البطاقة"
+    },
+    "validation": {
+      "nameRequired": "الاسم مطلوب",
+      "cardNumberRequired": "رقم البطاقة مطلوب",
+      "cardNumberLength": "يجب أن يكون رقم البطاقة من 13 إلى 19 رقماً",
+      "cardNumberInvalid": "رقم البطاقة غير صحيح",
+      "expiryRequired": "تاريخ الانتهاء مطلوب",
+      "expiryInvalid": "تاريخ غير صحيح أو منتهي الصلاحية"
+    },
+    "toast": {
+      "added": "تمت إضافة البطاقة",
+      "updated": "تم تحديث البطاقة",
+      "saveFailed": "فشل الحفظ"
+    }
+  },
+  "creditCardsScreen": {
+    "title": "طرق الدفع",
+    "addCard": "إضافة بطاقة",
+    "emptyTitle": "لا توجد بطاقات محفوظة",
+    "emptySubtitle": "أضف طريقة دفع لتسريع عملية الدفع",
+    "expires": "تنتهي في",
+    "deleteDialog": {
+      "title": "حذف البطاقة",
+      "message": "هل أنت متأكد أنك تريد حذف طريقة الدفع هذه؟"
+    },
+    "toast": {
+      "loadFailed": "تعذر تحميل البطاقات",
+      "deleted": "تم حذف البطاقة",
+      "deleteFailed": "تعذر حذف البطاقة"
+    }
+  },
+  "myAddressScreen": {
+    "title": "عناويني",
+    "addAddress": "إضافة عنوان",
+    "emptyTitle": "لا توجد عناوين بعد",
+    "emptySubtitle": "أضف عنوانك الأول للبدء في التوصيل",
+    "defaultBadge": "افتراضي",
+    "fallbackAddressName": "عنوان",
+    "deleteDialog": {
+      "title": "حذف العنوان",
+      "message": "هل أنت متأكد أنك تريد حذف هذا العنوان؟"
+    },
+    "toast": {
+      "loadFailed": "تعذر تحميل العناوين",
+      "deleted": "تم حذف العنوان",
+      "deleteFailed": "تعذر حذف العنوان"
+    }
   }
 }

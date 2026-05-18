@@ -15,6 +15,7 @@ import RatingStars from '../components/RatingStars';
 import {mockProductDetails, ProductDetails} from '../data/mockProductDetails';
 import {useProductDetails} from '../hooks/useProductDetails';
 import {useToggleFavorite} from '../hooks/useFavoriteActions';
+import {useFavorites} from '../hooks/useFavorites';
 import Toast from 'react-native-toast-message';
 import {ActivityIndicator} from 'react-native';
 import {useCartActions} from '../hooks/useCartActions';
@@ -38,7 +39,7 @@ const ProductDetailsScreen: React.FC = () => {
 
   const {productId} = route.params;
   const [quantity, setQuantity] = useState(1);
-  const [isWishlisted, setIsWishlisted] = useState(false);
+  const [isWishlistedLocal, setIsWishlistedLocal] = useState(false);
   const [adding, setAdding] = useState(false);
   const [showFullDescription, setShowFullDescription] = useState(false);
   const [isTextLong, setIsTextLong] = useState(false);
@@ -91,19 +92,8 @@ const ProductDetailsScreen: React.FC = () => {
     }
   }, [product.unitId]);
 
-  // Update wishlist state from product data and check wishlist storage
-  useEffect(() => {
-    const checkWishlist = async () => {
-      try {
-        const {isInWishlist} = await import('../utils/wishlistStorage');
-        const inWishlist = await isInWishlist(productId);
-        setIsWishlisted(inWishlist);
-      } catch (error) {
-        console.error('Error checking wishlist:', error);
-      }
-    };
-    checkWishlist();
-  }, [productId, productData]);
+  const {data: favoriteProducts = []} = useFavorites();
+  const isWishlisted = favoriteProducts.some(p => p.id === productId) || isWishlistedLocal;
 
   /**
    * Professional back navigation handler
@@ -133,11 +123,10 @@ const ProductDetailsScreen: React.FC = () => {
 
   const handleWishlistToggle = async () => {
     try {
+      setIsWishlistedLocal(!isWishlisted);
       await toggleFavorite(productId, isWishlisted);
-      setIsWishlisted(!isWishlisted);
-      // Refetch product details to update wishlist status
-      await refetchProductDetails();
     } catch (error) {
+      setIsWishlistedLocal(isWishlisted);
       console.error('Error toggling favorite:', error);
     }
   };
@@ -204,7 +193,7 @@ const ProductDetailsScreen: React.FC = () => {
         </View>
         <View style={styles.loadingContainer}>
           <ActivityIndicator size="large" color={palette.primary} />
-          <Text style={styles.loadingText}>Loading product details...</Text>
+          <Text style={styles.loadingText}>{t('product.loadingDetails')}</Text>
         </View>
       </SafeAreaView>
     );
@@ -296,7 +285,10 @@ const ProductDetailsScreen: React.FC = () => {
 
           {/* Unit Details */}
           <Text style={styles.unitDetails}>
-            Unit: {product.unit} {product.unit?.toLowerCase().includes('kg') ? '(approx. 6-7 pieces)' : ''}
+            {t('product.unitLabel')}: {product.unit}{' '}
+            {product.unit?.toLowerCase().includes('kg')
+              ? `(${t('product.approxPieces')})`
+              : ''}
           </Text>
 
           {/* Unit Selector */}
@@ -304,7 +296,7 @@ const ProductDetailsScreen: React.FC = () => {
             units={availableUnits}
             selectedUnitId={selectedUnitId}
             onUnitSelect={setSelectedUnitId}
-            label="Select Unit"
+            label={t('product.selectUnit')}
           />
 
           {/* Rating Section */}
@@ -318,7 +310,7 @@ const ProductDetailsScreen: React.FC = () => {
                 style={[styles.reviewsCount, {color: palette.textSecondary}]}
                 numberOfLines={1}
                 ellipsizeMode="tail">
-                ({product.reviewCount} Reviews)
+                ({t('product.reviews.count', {count: product.reviewCount})})
               </Text>
               <View style={styles.ratingSpacer} />
               <TouchableOpacity
@@ -326,7 +318,7 @@ const ProductDetailsScreen: React.FC = () => {
                 activeOpacity={0.7}
                 style={styles.viewAllReviewsButton}>
                 <Text style={[styles.viewAllReviews, {color: palette.primary}]}>
-                  View all reviews
+                  {t('product.reviews.viewAll')}
                 </Text>
               </TouchableOpacity>
             </View>
@@ -334,7 +326,9 @@ const ProductDetailsScreen: React.FC = () => {
 
           {/* Description */}
           <View style={styles.descriptionSection}>
-            <Text style={[styles.descriptionTitle, {color: palette.text}]}>Description</Text>
+            <Text style={[styles.descriptionTitle, {color: palette.text}]}>
+              {t('product.descriptionTitle')}
+            </Text>
             <Text
               style={[styles.description, {color: palette.text}]}
               numberOfLines={showFullDescription ? undefined : 3}
@@ -358,7 +352,9 @@ const ProductDetailsScreen: React.FC = () => {
                 activeOpacity={0.7}
                 style={styles.readMoreButton}>
                 <Text style={[styles.readMoreText, {color: palette.primary}]}>
-                  {showFullDescription ? 'Read Less' : 'Read More'}
+                  {showFullDescription
+                    ? t('product.readLess')
+                    : t('product.readMore')}
                 </Text>
               </TouchableOpacity>
             )}
@@ -378,7 +374,9 @@ const ProductDetailsScreen: React.FC = () => {
             onPress={handleAddToCart}
             activeOpacity={0.8}
             disabled={adding}>
-            <Text style={styles.addToCartText}>{adding ? 'Adding…' : 'Add to Cart'}</Text>
+            <Text style={styles.addToCartText}>
+              {adding ? t('product.addingToCart') : t('product.addToCart')}
+            </Text>
           </TouchableOpacity>
         </View>
       </ScrollView>

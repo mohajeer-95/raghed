@@ -12,6 +12,7 @@ import {MainStackParamList} from '../types';
 import {addressService} from '../services/address';
 import Toast from 'react-native-toast-message';
 import {AddressListSkeleton} from '../components/ecommerce/SkeletonLoader';
+import {useTranslation} from 'react-i18next';
 
 type AddressItem = {
   id: string;
@@ -28,6 +29,7 @@ type AddressItem = {
 type RouteProps = RouteProp<MainStackParamList, 'MyAddress'>;
 
 const MyAddressScreen: React.FC = () => {
+  const {t} = useTranslation();
   const navigation = useNavigation<NavigationProp<MainStackParamList>>();
   const route = useRoute<RouteProps>();
   const {theme} = useTheme();
@@ -56,7 +58,11 @@ const MyAddressScreen: React.FC = () => {
       
       const normalized: AddressItem = {
         id: String((updated as any).id ?? (updated as any).address_id ?? Date.now()),
-        name: safeString((updated as any).name || (updated as any).label || 'Address'),
+        name: safeString(
+          (updated as any).name ||
+            (updated as any).label ||
+            t('myAddressScreen.fallbackAddressName'),
+        ),
         phone: safeString((updated as any).phone || ''),
         address: safeString((updated as any).address || (updated as any).details || ''),
         city: safeString((updated as any).city || ''),
@@ -105,7 +111,7 @@ const MyAddressScreen: React.FC = () => {
       
       const normalized = data.map((a: any) => ({
         id: String(a.id ?? a.address_id ?? ''),
-        name: safeString(a.name || a.label || 'Address'),
+        name: safeString(a.name || a.label || t('myAddressScreen.fallbackAddressName')),
         phone: safeString(a.phone || ''),
         address: safeString(a.address || a.details || ''),
         city: safeString(a.city || ''),
@@ -118,8 +124,8 @@ const MyAddressScreen: React.FC = () => {
     } catch (error: any) {
       Toast.show({
         type: 'error',
-        text1: 'Failed to load addresses',
-        text2: error?.message || 'Please try again',
+        text1: t('myAddressScreen.toast.loadFailed'),
+        text2: error?.message || t('common.toast.pleaseTryAgain'),
       });
     } finally {
       setLoading(false);
@@ -147,12 +153,12 @@ const MyAddressScreen: React.FC = () => {
 
   const handleDelete = (address: AddressItem) => {
     Alert.alert(
-      'Delete address',
-      'Are you sure you want to delete this address?',
+      t('myAddressScreen.deleteDialog.title'),
+      t('myAddressScreen.deleteDialog.message'),
       [
-        {text: 'Cancel', style: 'cancel'},
+        {text: t('common.cancel'), style: 'cancel'},
         {
-          text: 'Delete',
+          text: t('common.delete'),
           style: 'destructive',
           onPress: async () => {
             try {
@@ -160,12 +166,12 @@ const MyAddressScreen: React.FC = () => {
               setAddresses(prev => prev.filter(a => a.id !== address.id));
               // Invalidate all address queries to refresh everywhere
               queryClient.invalidateQueries({queryKey: ['addresses']});
-              Toast.show({type: 'success', text1: 'Address deleted'});
+              Toast.show({type: 'success', text1: t('myAddressScreen.toast.deleted')});
             } catch (error: any) {
               Toast.show({
                 type: 'error',
-                text1: 'Failed to delete address',
-                text2: error?.message || 'Please try again',
+                text1: t('myAddressScreen.toast.deleteFailed'),
+                text2: error?.message || t('common.toast.pleaseTryAgain'),
               });
             }
           },
@@ -178,16 +184,16 @@ const MyAddressScreen: React.FC = () => {
   const renderEmpty = () => (
     <View style={styles.emptyContainer}>
       <Icon name="location-on" size={64} color={palette.textSecondary} />
-      <Text style={styles.emptyTitle}>No addresses yet</Text>
+      <Text style={styles.emptyTitle}>{t('myAddressScreen.emptyTitle')}</Text>
       <Text style={styles.emptyText}>
-        Add your first address to get started with deliveries
+        {t('myAddressScreen.emptySubtitle')}
       </Text>
       <TouchableOpacity
         style={styles.addButtonLarge}
         onPress={handleAddAddress}
         activeOpacity={0.7}>
         <Icon name="add" size={20} color={colors.white} style={styles.addButtonIcon} />
-        <Text style={styles.addButtonText}>Add Address</Text>
+        <Text style={styles.addButtonText}>{t('myAddressScreen.addAddress')}</Text>
       </TouchableOpacity>
     </View>
   );
@@ -214,7 +220,9 @@ const MyAddressScreen: React.FC = () => {
               ]}
               numberOfLines={1}
               ellipsizeMode="tail">
-              {typeof addr.name === 'string' ? addr.name : String(addr.name || 'Address')}
+              {typeof addr.name === 'string'
+                ? addr.name
+                : String(addr.name || t('myAddressScreen.fallbackAddressName'))}
             </Text>
             {addr.default_address ? (
               <View
@@ -224,7 +232,7 @@ const MyAddressScreen: React.FC = () => {
                 ]}>
                 <Icon name="check-circle" size={16} color={palette.success} />
                 <Text style={[styles.defaultPillText, {color: palette.success}]}>
-                  Default
+                  {t('myAddressScreen.defaultBadge')}
                 </Text>
               </View>
             ) : (
@@ -276,7 +284,9 @@ const MyAddressScreen: React.FC = () => {
                 color={palette.text}
                 style={[styles.actionIcon, isRTL && styles.actionIconRTL]}
               />
-              <Text style={[styles.actionText, {color: palette.text}]}>Edit</Text>
+              <Text style={[styles.actionText, {color: palette.text}]}>
+                {t('common.edit')}
+              </Text>
             </TouchableOpacity>
             <View style={styles.actionGap} />
 
@@ -296,7 +306,9 @@ const MyAddressScreen: React.FC = () => {
                 color={colors.error}
                 style={[styles.actionIcon, isRTL && styles.actionIconRTL]}
               />
-              <Text style={[styles.actionText, {color: colors.error}]}>Delete</Text>
+              <Text style={[styles.actionText, {color: colors.error}]}>
+                {t('common.delete')}
+              </Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -310,7 +322,7 @@ const MyAddressScreen: React.FC = () => {
         <TouchableOpacity onPress={handleBack} style={styles.backButton}>
           <Icon name="arrow-back" size={24} color={palette.text} />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>My Addresses</Text>
+        <Text style={styles.headerTitle}>{t('myAddressScreen.title')}</Text>
         <TouchableOpacity onPress={handleAddAddress} style={styles.addButton}>
           <Icon name="add" size={24} color={palette.primary} />
         </TouchableOpacity>

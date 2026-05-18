@@ -47,9 +47,8 @@ const LoginScreen: React.FC = () => {
   const {t} = useTranslation();
   const {isRTL} = useLanguage();
   const {theme} = useTheme();
-  const [email, setEmail] = useState('laith4@example.com');
-
-  const [password, setPassword] = useState('SecurePassword123');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [errors, setErrors] = useState<{email?: string; password?: string}>({});

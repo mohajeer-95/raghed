@@ -159,19 +159,35 @@ export const ProductsGridSkeleton: React.FC = () => {
 export const HomeProductsGridSkeleton: React.FC = () => {
   const {width: SCREEN_WIDTH} = Dimensions.get('window');
   const GAP = 12;
-  const CARD_WIDTH = Math.round((SCREEN_WIDTH - 16 * 2 - GAP) / 2);
-  const CARD_HEIGHT = 268;
+  const PADDING = 16;
+  const CARD_WIDTH = Math.floor((SCREEN_WIDTH - PADDING * 2 - GAP) / 2);
+  const IMG_HEIGHT = Math.round(CARD_WIDTH * 0.72);
+  const INNER = CARD_WIDTH - 20;
+
+  const renderCard = (key: number) => (
+    <View key={key} style={{width: CARD_WIDTH, marginBottom: 14}}>
+      <View style={{borderRadius: 16, overflow: 'hidden'}}>
+        <SkeletonLoader width={CARD_WIDTH} height={IMG_HEIGHT} borderRadius={0} />
+        <View style={{paddingHorizontal: 10, paddingVertical: 10}}>
+          <SkeletonLoader width={Math.round(INNER * 0.75)} height={13} borderRadius={6} />
+          <View style={{height: 8}} />
+          <SkeletonLoader width={Math.round(INNER * 0.5)} height={11} borderRadius={6} />
+          <View style={{height: 12}} />
+          <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'}}>
+            <SkeletonLoader width={Math.round(INNER * 0.4)} height={16} borderRadius={6} />
+            <SkeletonLoader width={32} height={32} borderRadius={16} />
+          </View>
+        </View>
+      </View>
+    </View>
+  );
+
   return (
-    <View
-      style={{
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-        paddingHorizontal: 16,
-        justifyContent: 'space-between',
-      }}>
-      {[1, 2, 3, 4].map(i => (
-        <View key={i} style={{marginBottom: GAP}}>
-          <SkeletonLoader width={CARD_WIDTH} height={CARD_HEIGHT} borderRadius={18} />
+    <View style={{paddingHorizontal: PADDING, paddingTop: 16}}>
+      {[0, 1, 2].map(row => (
+        <View key={row} style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+          {renderCard(row * 2)}
+          {renderCard(row * 2 + 1)}
         </View>
       ))}
     </View>

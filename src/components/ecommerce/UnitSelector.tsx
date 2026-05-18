@@ -1,5 +1,6 @@
 import React from 'react';
 import {View, Text, StyleSheet, TouchableOpacity} from 'react-native';
+import {useTranslation} from 'react-i18next';
 import {useTheme} from '../../context/ThemeContext';
 import {AppTheme} from '../../theme/themes';
 import colors from '../../theme/colors';
@@ -21,15 +22,17 @@ const UnitSelector: React.FC<UnitSelectorProps> = ({
   units,
   selectedUnitId,
   onUnitSelect,
-  label = 'Select Unit',
+  label,
 }) => {
+  const {t} = useTranslation();
   const {theme} = useTheme();
   const palette = theme.colors;
   const styles = React.useMemo(() => createStyles(theme), [theme]);
+  const displayLabel = label ?? t('product.selectUnit');
 
   return (
     <View style={styles.container}>
-      <Text style={[styles.label, {color: palette.text}]}>{label}</Text>
+      <Text style={[styles.label, {color: palette.text}]}>{displayLabel}</Text>
       <View style={styles.unitsContainer}>
         {units.map((unit, idx) => {
           const isSelected = unit.id === selectedUnitId;

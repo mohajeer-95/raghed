@@ -24,6 +24,7 @@ type OrderSummaryProps = {
   deliverySlot?: DeliveryTimeSlot;
   onCardPress?: () => void;
   onAddressPress?: () => void;
+  showCard?: boolean;
 };
 
 type RowProps = {
@@ -86,6 +87,7 @@ const OrderSummaryComponent: React.FC<OrderSummaryProps> = ({
   deliverySlot,
   onCardPress,
   onAddressPress,
+  showCard = true,
 }) => {
   const {theme} = useTheme();
   const {isRTL} = useLanguage();
@@ -200,97 +202,101 @@ const OrderSummaryComponent: React.FC<OrderSummaryProps> = ({
         </TouchableOpacity>
       ) : null}
 
-      {card ? (
-        <TouchableOpacity
-          onPress={onCardPress}
-          disabled={!onCardPress}
-          activeOpacity={onCardPress ? 0.7 : 1}
-          style={[
-            styles.cardSection,
-            {
-              backgroundColor: onCardPress ? `${palette.primary}08` : 'transparent',
-              borderColor: onCardPress ? `${palette.primary}20` : 'transparent',
-            },
-          ]}>
-          <View style={[styles.cardSectionContent, isRTL && styles.cardSectionContentRTL]}>
-            <View style={styles.cardSectionInfo}>
-              <View style={[styles.cardSectionHeader, isRTL && styles.cardSectionHeaderRTL]}>
-                <Icon name="credit-card" size={18} color={palette.primary} />
-                <Text
-                  style={[
-                    styles.sectionTitle,
-                    {color: palette.text, textAlign: isRTL ? 'right' : 'left'},
-                  ]}>
-                  {t('checkout..titleShort')}
-                </Text>
+      {showCard
+        ? card
+          ? (
+            <TouchableOpacity
+              onPress={onCardPress}
+              disabled={!onCardPress}
+              activeOpacity={onCardPress ? 0.7 : 1}
+              style={[
+                styles.cardSection,
+                {
+                  backgroundColor: onCardPress ? `${palette.primary}08` : 'transparent',
+                  borderColor: onCardPress ? `${palette.primary}20` : 'transparent',
+                },
+              ]}>
+              <View style={[styles.cardSectionContent, isRTL && styles.cardSectionContentRTL]}>
+                <View style={styles.cardSectionInfo}>
+                  <View style={[styles.cardSectionHeader, isRTL && styles.cardSectionHeaderRTL]}>
+                    <Icon name="credit-card" size={18} color={palette.primary} />
+                    <Text
+                      style={[
+                        styles.sectionTitle,
+                        {color: palette.text, textAlign: isRTL ? 'right' : 'left'},
+                      ]}>
+                      {t('checkout.payment.titleShort')}
+                    </Text>
+                  </View>
+                  <Text
+                    style={[
+                      styles.cardValue,
+                      {color: palette.text, textAlign: isRTL ? 'right' : 'left'},
+                    ]}>
+                    {card.brand} •••• {card.last4}
+                  </Text>
+                  {card.holder && (
+                    <Text
+                      style={[
+                        styles.cardHolder,
+                        {color: palette.textSecondary, textAlign: isRTL ? 'right' : 'left'},
+                      ]}>
+                      {card.holder}
+                    </Text>
+                  )}
+                </View>
+                {onCardPress && (
+                  <Icon
+                    name={isRTL ? 'chevron-left' : 'chevron-right'}
+                    size={24}
+                    color={palette.primary}
+                  />
+                )}
               </View>
-              <Text
-                style={[
-                  styles.cardValue,
-                  {color: palette.text, textAlign: isRTL ? 'right' : 'left'},
-                ]}>
-                {card.brand} •••• {card.last4}
-              </Text>
-              {card.holder && (
-                <Text
-                  style={[
-                    styles.cardHolder,
-                    {color: palette.textSecondary, textAlign: isRTL ? 'right' : 'left'},
-                  ]}>
-                  {card.holder}
-                </Text>
-              )}
-            </View>
-            {onCardPress && (
-              <Icon
-                name={isRTL ? 'chevron-left' : 'chevron-right'}
-                size={24}
-                color={palette.primary}
-              />
-            )}
-          </View>
-        </TouchableOpacity>
-      ) : (
-        <TouchableOpacity
-          onPress={onCardPress}
-          activeOpacity={0.7}
-          style={[
-            styles.cardSection,
-            styles.addCardSection,
-            {
-              backgroundColor: `${palette.primary}08`,
-              borderColor: `${palette.primary}30`,
-              borderStyle: 'dashed',
-            },
-          ]}>
-          <View style={[styles.cardSectionContent, isRTL && styles.cardSectionContentRTL]}>
-            <View style={styles.cardSectionInfo}>
-              <View style={[styles.cardSectionHeader, isRTL && styles.cardSectionHeaderRTL]}>
-                <Icon name="add-circle-outline" size={18} color={palette.primary} />
-                <Text
-                  style={[
-                    styles.sectionTitle,
-                    {color: palette.primary, textAlign: isRTL ? 'right' : 'left'},
-                  ]}>
-                  {t('checkout.payment.titleShort')}
-                </Text>
+            </TouchableOpacity>
+            )
+          : (
+            <TouchableOpacity
+              onPress={onCardPress}
+              activeOpacity={0.7}
+              style={[
+                styles.cardSection,
+                styles.addCardSection,
+                {
+                  backgroundColor: `${palette.primary}08`,
+                  borderColor: `${palette.primary}30`,
+                  borderStyle: 'dashed',
+                },
+              ]}>
+              <View style={[styles.cardSectionContent, isRTL && styles.cardSectionContentRTL]}>
+                <View style={styles.cardSectionInfo}>
+                  <View style={[styles.cardSectionHeader, isRTL && styles.cardSectionHeaderRTL]}>
+                    <Icon name="add-circle-outline" size={18} color={palette.primary} />
+                    <Text
+                      style={[
+                        styles.sectionTitle,
+                        {color: palette.primary, textAlign: isRTL ? 'right' : 'left'},
+                      ]}>
+                      {t('checkout.payment.titleShort')}
+                    </Text>
+                  </View>
+                  <Text
+                    style={[
+                      styles.addCardText,
+                      {color: palette.textSecondary, textAlign: isRTL ? 'right' : 'left'},
+                    ]}>
+                    {t('checkout.payment.addNew') || 'Add Credit Card'}
+                  </Text>
+                </View>
+                <Icon
+                  name={isRTL ? 'chevron-left' : 'chevron-right'}
+                  size={24}
+                  color={palette.primary}
+                />
               </View>
-              <Text
-                style={[
-                  styles.addCardText,
-                  {color: palette.textSecondary, textAlign: isRTL ? 'right' : 'left'},
-                ]}>
-                {t('checkout.payment.addNew') || 'Add Credit Card'}
-              </Text>
-            </View>
-            <Icon
-              name={isRTL ? 'chevron-left' : 'chevron-right'}
-              size={24}
-              color={palette.primary}
-            />
-          </View>
-        </TouchableOpacity>
-      )}
+            </TouchableOpacity>
+            )
+        : null}
 
       {deliverySlot ? (
         <View

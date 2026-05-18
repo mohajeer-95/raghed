@@ -47,8 +47,7 @@ const ProductSearchCard: React.FC<ProductSearchCardProps> = ({
   const styles = React.useMemo(() => createStyles(theme), [theme]);
 
   const handlePress = () => {
-    //onPress?.(product.productId);
-    console.log('PPPPP', product)
+    onPress?.(product.productId);
   };
 
   const handleWishlistPress = (e: any) => {

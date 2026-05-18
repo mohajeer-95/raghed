@@ -9,6 +9,7 @@ import {
   View,
 } from 'react-native';
 import MCI from 'react-native-vector-icons/MaterialCommunityIcons';
+import {useTranslation} from 'react-i18next';
 import {useLanguage} from '../../context/LanguageContext';
 import {useTheme} from '../../context/ThemeContext';
 import {AppTheme} from '../../theme/themes';
@@ -43,6 +44,7 @@ const HomeCategoryCard: React.FC<HomeCategoryCardProps> = ({
   onPress,
   variant = 'home',
 }) => {
+  const {t} = useTranslation();
   const {isRTL} = useLanguage();
   const {theme} = useTheme();
   const styles = useMemo(() => createStyles(theme, isRTL), [theme, isRTL]);
@@ -61,9 +63,9 @@ const HomeCategoryCard: React.FC<HomeCategoryCardProps> = ({
     if (raw) return raw.toUpperCase();
     // fallback if backend doesn't provide: FRESH / ORGANIC
     const n = (category.name || '').toLowerCase();
-    if (n.includes('vegetable') || n.includes('veg')) return 'ORGANIC';
-    return 'FRESH';
-  }, [category.name, category.secondaryTitle]);
+    if (n.includes('vegetable') || n.includes('veg')) return t('homeCategoryCard.organic');
+    return t('homeCategoryCard.fresh');
+  }, [category.name, category.secondaryTitle, t]);
 
   const bgURI = useMemo(
     () => resolveAssetUrl(category.backgroundUrl || category.imageUrl),

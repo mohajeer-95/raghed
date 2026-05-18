@@ -75,6 +75,7 @@ class ApiClient {
 
   private async getHeaders(customHeaders?: Record<string, string>) {
     const token = await AsyncStorage.getItem('token');
+    console.log('token :::::::::::    >>>>>>  ', token);
     const language = await AsyncStorage.getItem('language') || 'ar'; // Default to 'ar' as per API example
     const headers: Record<string, string> = {
       'Content-Type': 'application/json',
@@ -110,6 +111,7 @@ class ApiClient {
 
   private async handleResponse<T>(response: Response, url: string, method: string) {
     const data = await this.readBody<T>(response);
+    console.log('Response data :::::::::::    >>>>>>  ', data);
     this.logResponse(method, url, response.status, data ? JSON.stringify(data) : null);
 
     if (!response.ok) {

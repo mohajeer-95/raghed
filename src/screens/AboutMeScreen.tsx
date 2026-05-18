@@ -12,6 +12,7 @@ import {
   RefreshControl,
   Animated,
   Platform,
+  Linking,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import Feather from 'react-native-vector-icons/Feather';
@@ -28,7 +29,8 @@ import {api} from '../services/api';
 import {useSafeAreaInsets, SafeAreaView} from 'react-native-safe-area-context';
 import {useLanguage} from '../context/LanguageContext';
 import {useTranslation} from 'react-i18next';
-import {useNavigation} from '@react-navigation/native';
+import {useNavigation, NavigationProp} from '@react-navigation/native';
+import {MainStackParamList} from '../types';
 
 interface PreferencesState {
   darkMode: boolean;
@@ -75,11 +77,11 @@ const buildPreferencesPayload = (prefs: PreferencesState) => ({
 });
 
 const AboutMeScreen: React.FC = () => {
-  const navigation = useNavigation();
+  const navigation = useNavigation<NavigationProp<MainStackParamList>>();
   const {logout} = useAuth();
   const queryClient = useQueryClient();
   const {t} = useTranslation();
-  const {language, changeLanguage: changeAppLanguage, isRTL} = useLanguage();
+  const {language, isRTL} = useLanguage();
   const {
     data: profile,
     isLoading: isProfileLoading,
@@ -803,45 +805,76 @@ const AboutMeScreen: React.FC = () => {
               />
             </View>
 
-            {/* Language Switcher */}
-            <View style={styles.preferenceToggleItem}>
+            {/* Language — opens device app settings (Language option appears under Rageed) */}
+            <TouchableOpacity
+              style={styles.preferenceToggleItem}
+              onPress={() => {
+                Linking.openSettings();
+                if (Platform.OS === 'ios') {
+                  Toast.show({
+                    type: 'info',
+                    text1: t('aboutMe.language'),
+                    text2: t('aboutMe.languageOpenRageedHint'),
+                  });
+                }
+              }}
+              activeOpacity={0.7}>
               <View style={styles.preferenceToggleLeft}>
                 <Feather name="globe" size={18} color={colors.gray} />
-                <Text style={styles.preferenceToggleLabel}>{t('aboutMe.language')}</Text>
-              </View>
-              <View style={styles.languageSelector}>
-                <TouchableOpacity
-                  style={[
-                    styles.languageOption,
-                    language === 'en' && styles.languageOptionActive,
-                  ]}
-                  onPress={() => changeAppLanguage('en')}
-                  activeOpacity={0.7}>
-                  <Text
-                    style={[
-                      styles.languageOptionText,
-                      language === 'en' && styles.languageOptionTextActive,
-                    ]}>
-                    {t('aboutMe.english')}
+                <View>
+                  <Text style={styles.preferenceToggleLabel}>{t('aboutMe.language')}</Text>
+                  <Text style={styles.languageSubtext}>
+                    {language === 'ar' ? t('aboutMe.arabic') : t('aboutMe.english')}
                   </Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  style={[
-                    styles.languageOption,
-                    language === 'ar' && styles.languageOptionActive,
-                  ]}
-                  onPress={() => changeAppLanguage('ar')}
-                  activeOpacity={0.7}>
-                  <Text
-                    style={[
-                      styles.languageOptionText,
-                      language === 'ar' && styles.languageOptionTextActive,
-                    ]}>
-                    {t('aboutMe.arabic')}
-                  </Text>
-                </TouchableOpacity>
+                </View>
               </View>
-            </View>
+              <Feather name={isRTL ? 'chevron-left' : 'chevron-right'} size={20} color={colors.gray} />
+            </TouchableOpacity>
+          </View>
+        </Animated.View>
+
+        <Animated.View
+          style={[
+            styles.settingsSection,
+            {
+              opacity: cardOpacity,
+              transform: [
+                {
+                  translateY: cardOpacity.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: [20, 0],
+                  }),
+                },
+              ],
+            },
+          ]}>
+          <Text style={styles.settingsTitle}>{t('aboutMe.legalSection')}</Text>
+          <View style={styles.settingsCard}>
+            <TouchableOpacity
+              style={styles.settingsItem}
+              onPress={() => navigation.navigate('PrivacyPolicyScreen')}
+              activeOpacity={0.7}>
+              <View style={styles.settingsItemLeft}>
+                <View style={[styles.settingsIcon, {backgroundColor: colors.primary + '15'}]}>
+                  <Feather name="shield" size={20} color={colors.primary} />
+                </View>
+                <Text style={styles.settingsItemLabel}>{t('aboutMe.openPrivacyPolicy')}</Text>
+              </View>
+              <Feather name={isRTL ? 'chevron-left' : 'chevron-right'} size={20} color={colors.gray} />
+            </TouchableOpacity>
+            <View style={styles.settingsDivider} />
+            <TouchableOpacity
+              style={styles.settingsItem}
+              onPress={() => navigation.navigate('TermsConditionsScreen')}
+              activeOpacity={0.7}>
+              <View style={styles.settingsItemLeft}>
+                <View style={[styles.settingsIcon, {backgroundColor: colors.primary + '15'}]}>
+                  <Feather name="file-text" size={20} color={colors.primary} />
+                </View>
+                <Text style={styles.settingsItemLabel}>{t('aboutMe.openTermsConditions')}</Text>
+              </View>
+              <Feather name={isRTL ? 'chevron-left' : 'chevron-right'} size={20} color={colors.gray} />
+            </TouchableOpacity>
           </View>
         </Animated.View>
 
@@ -1303,7 +1336,16 @@ const createStyles = (theme: AppTheme, isRTL: boolean) => {
     marginLeft: isRTL ? 0 : 12,
     marginRight: isRTL ? 12 : 0,
   },
-  // Language Selector
+  languageSubtext: {
+    fontSize: 13,
+    fontWeight: '400',
+    color: textSecondary,
+    marginTop: 2,
+    marginLeft: isRTL ? 0 : 12,
+    marginRight: isRTL ? 12 : 0,
+    textAlign: isRTL ? 'right' : 'left',
+  },
+  // Language Selector (kept for reference; row now opens settings)
   languageSelector: {
     flexDirection: 'row',
     backgroundColor: theme.colors.border,

@@ -18,7 +18,8 @@
       android:theme="@style/AppTheme"
       android:usesCleartextTraffic="true"
       android:networkSecurityConfig="@xml/network_security_config"
-      android:supportsRtl="true">
+      android:supportsRtl="true"
+      android:localeConfig="@xml/locales_config">
               <meta-data
             android:name="com.google.android.geo.API_KEY"
             android:value="AIzaSyCF8NCPHJ4ZdIxwW23lwsvS0t98hC-kb1k" />

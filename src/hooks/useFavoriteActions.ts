@@ -1,6 +1,5 @@
 import {useMutation, useQueryClient} from '@tanstack/react-query';
 import {api} from '../services/api';
-import Toast from 'react-native-toast-message';
 
 export interface AddFavoriteResponse {
   success?: boolean;
@@ -43,19 +42,9 @@ export const useAddFavorite = () => {
       queryClient.invalidateQueries({queryKey: ['popular-deals']});
       queryClient.invalidateQueries({queryKey: ['product-details']});
       
-      Toast.show({
-        type: 'success',
-        text1: 'Added to favorites',
-        text2: 'Item has been added to your favorites',
-      });
     },
     onError: (error: any) => {
-      const errorMessage = error?.response?.data?.message || error?.message || 'Failed to add to favorites';
-      Toast.show({
-        type: 'error',
-        text1: 'Error',
-        text2: errorMessage,
-      });
+      console.warn('[useAddFavorite] Error:', error?.message);
     },
   });
 };
@@ -92,19 +81,9 @@ export const useRemoveFavorite = () => {
       queryClient.invalidateQueries({queryKey: ['popular-deals']});
       queryClient.invalidateQueries({queryKey: ['product-details']});
       
-      Toast.show({
-        type: 'info',
-        text1: 'Removed from favorites',
-        text2: 'Item has been removed from your favorites',
-      });
     },
     onError: (error: any) => {
-      const errorMessage = error?.response?.data?.message || error?.message || 'Failed to remove from favorites';
-      Toast.show({
-        type: 'error',
-        text1: 'Error',
-        text2: errorMessage,
-      });
+      console.warn('[useRemoveFavorite] Error:', error?.message);
     },
   });
 };

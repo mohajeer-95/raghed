@@ -6,9 +6,10 @@ import React, {
   useMemo,
   useState,
 } from 'react';
+import {AppState, AppStateStatus, I18nManager} from 'react-native';
 import {useTranslation} from 'react-i18next';
 import i18n from '../i18n';
-import {changeLanguage, getCurrentLanguage, getI18nInitPromise, isI18nInitialized, isRTL as checkIsRTL} from '../i18n';
+import {changeLanguage, getCurrentLanguage, getDeviceLanguage, getI18nInitPromise, isI18nInitialized} from '../i18n';
 
 type Language = 'en' | 'ar';
 
@@ -23,12 +24,11 @@ interface LanguageContextValue {
 const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
 
 export const LanguageProvider: React.FC<React.PropsWithChildren> = ({children}) => {
-  const [language, setLanguage] = useState<Language>('en');
+  const [language, setLanguage] = useState<Language>(getDeviceLanguage());
   const [isLoading, setIsLoading] = useState(true);
   const [isI18nReady, setIsI18nReady] = useState(false);
   const {t} = useTranslation();
 
-  // Initialize language on mount
   useEffect(() => {
     const init = async () => {
       try {
@@ -38,7 +38,8 @@ export const LanguageProvider: React.FC<React.PropsWithChildren> = ({children}) 
         setIsI18nReady(true);
       } catch (error) {
         console.error('[Language] Failed to initialize', error);
-        setIsI18nReady(true); // Set to true even on error to prevent blocking
+        setLanguage(getDeviceLanguage());
+        setIsI18nReady(true);
       } finally {
         setIsLoading(false);
       }
@@ -73,6 +74,27 @@ export const LanguageProvider: React.FC<React.PropsWithChildren> = ({children}) 
     };
   }, [isI18nReady]);
 
+  // When app comes to foreground, sync with device/app language (e.g. user changed it in Settings)
+  useEffect(() => {
+    if (!isI18nReady || !isI18nInitialized()) {
+      return;
+    }
+
+    const handleAppStateChange = (nextState: AppStateStatus) => {
+      if (nextState !== 'active') {
+        return;
+      }
+      const deviceLang = getDeviceLanguage();
+      const current = getCurrentLanguage();
+      if (deviceLang !== current) {
+        changeLanguage(deviceLang).then(() => setLanguage(deviceLang));
+      }
+    };
+
+    const sub = AppState.addEventListener('change', handleAppStateChange);
+    return () => sub.remove();
+  }, [isI18nReady]);
+
   const handleChangeLanguage = useCallback(async (lang: Language) => {
     try {
       const success = await changeLanguage(lang);
@@ -85,7 +107,7 @@ export const LanguageProvider: React.FC<React.PropsWithChildren> = ({children}) 
     }
   }, []);
 
-  const rtl = useMemo(() => checkIsRTL(), [language]);
+  const rtl = language === 'ar';
 
   const value = useMemo(
     () => ({

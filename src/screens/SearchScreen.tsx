@@ -159,7 +159,7 @@ const SearchScreen: React.FC = () => {
       return (
         <View style={styles.emptyContainer}>
           <ActivityIndicator size="large" color={palette.primary} />
-          <Text style={styles.emptyText}>Searching products...</Text>
+          <Text style={styles.emptyText}>{t('search.loading')}</Text>
         </View>
       );
     }
@@ -168,9 +168,9 @@ const SearchScreen: React.FC = () => {
       return (
         <View style={styles.emptyContainer}>
           <Icon name="search-off" size={64} color={palette.textSecondary} />
-          <Text style={styles.emptyTitle}>No products found</Text>
+          <Text style={styles.emptyTitle}>{t('search.empty.title')}</Text>
           <Text style={styles.emptySubtitle}>
-            Try searching with different keywords
+            {t('search.empty.subtitle')}
           </Text>
         </View>
       );
@@ -189,9 +189,9 @@ const SearchScreen: React.FC = () => {
       return (
         <View style={styles.emptyContainer}>
           <Icon name="search" size={64} color={palette.textSecondary} />
-          <Text style={styles.emptyTitle}>Start searching</Text>
+          <Text style={styles.emptyTitle}>{t('search.start.title')}</Text>
           <Text style={styles.emptySubtitle}>
-            Search for products, categories, or brands
+            {t('search.start.subtitle')}
           </Text>
         </View>
       );
@@ -200,10 +200,10 @@ const SearchScreen: React.FC = () => {
     return (
       <View style={styles.recentSearchesContainer}>
         <View style={styles.recentSearchesHeader}>
-          <Text style={styles.recentSearchesTitle}>Recent Searches</Text>
+          <Text style={styles.recentSearchesTitle}>{t('search.recentTitle')}</Text>
           {recentSearches.length > 0 && (
             <TouchableOpacity onPress={handleClearRecentSearches}>
-              <Text style={styles.clearButton}>Clear All</Text>
+              <Text style={styles.clearButton}>{t('search.clearAll')}</Text>
             </TouchableOpacity>
           )}
         </View>

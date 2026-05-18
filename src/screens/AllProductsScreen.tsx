@@ -20,7 +20,8 @@ import {AppTheme} from '../theme/themes';
 import {MainStackParamList} from '../types';
 import HomePopularDealCard from '../components/ecommerce/HomePopularDealCard';
 import SearchBar from '../components/ecommerce/SearchBar';
-import {mockProducts, mockCategories} from '../data/mockEcommerceData';
+import {useItems} from '../hooks/useItems';
+import {useCategories} from '../hooks/useCategories';
 import {useFavorites} from '../hooks/useFavorites';
 import {useToggleFavorite} from '../hooks/useFavoriteActions';
 import {usePopularDeals} from '../hooks/usePopularDeals';
@@ -59,10 +60,8 @@ const AllProductsScreen: React.FC = () => {
     restoreScrollPosition(flatListRef);
   }, [restoreScrollPosition]);
 
-  // Get category filter from route params if exists
   const categoryId = route.params?.categoryId;
 
-  // Use Popular Deals API if no category filter, otherwise use mock data
   const {
     data: popularDeals = [],
     isLoading: isLoadingDeals,
@@ -70,23 +69,19 @@ const AllProductsScreen: React.FC = () => {
     refetch: refetchDeals,
   } = usePopularDeals();
 
-  // Get category name for display
-  const category = useMemo(() => {
-    if (categoryId) {
-      return mockCategories.find(c => c.id === categoryId);
-    }
-    return null;
-  }, [categoryId]);
+  const {
+    data: categoryItems = [],
+    isLoading: isLoadingItems,
+    error: itemsError,
+    refetch: refetchItems,
+  } = useItems(categoryId);
 
-  // Determine which products to use
   const allProducts = useMemo(() => {
-    if (categoryId) {
-      // Use mock products for category filtering
-      return mockProducts.filter(p => p.categoryId === categoryId);
-    }
-    // Use popular deals from API
-    return popularDeals;
-  }, [categoryId, popularDeals]);
+    return categoryId ? categoryItems : popularDeals;
+  }, [categoryId, categoryItems, popularDeals]);
+
+  const isLoadingProducts = categoryId ? isLoadingItems : isLoadingDeals;
+  const productsError = categoryId ? itemsError : dealsError;
 
   // Filter and sort products
   const filteredAndSortedProducts = useMemo(() => {
@@ -163,9 +158,7 @@ const AllProductsScreen: React.FC = () => {
   const handleRefresh = async () => {
     setRefreshing(true);
     try {
-      if (!categoryId) {
-        await refetchDeals();
-      }
+      await (categoryId ? refetchItems() : refetchDeals());
     } catch (error) {
       console.error('Error refreshing:', error);
     } finally {
@@ -174,7 +167,7 @@ const AllProductsScreen: React.FC = () => {
   };
 
   const handleRetry = () => {
-    refetchDeals();
+    categoryId ? refetchItems() : refetchDeals();
   };
 
   const getQuantity = (productId: string) => quantities[productId] ?? 1;
@@ -289,10 +282,12 @@ const AllProductsScreen: React.FC = () => {
     }
   };
 
-  const screenTitle = category ? category.name : t('popularDeals.title');
+  const {data: categories = []} = useCategories();
+  const categoryName = categoryId ? categories.find(c => c.id === categoryId)?.name : undefined;
+  const screenTitle = categoryName ?? t('popularDeals.title');
 
   // Loading state
-  if (isLoadingDeals && !categoryId && allProducts.length === 0) {
+  if (isLoadingProducts && allProducts.length === 0) {
     return (
       <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
         <View style={[styles.header, isRTL && styles.headerRTL]}>
@@ -317,7 +312,7 @@ const AllProductsScreen: React.FC = () => {
   }
 
   // Error state
-  if (dealsError && !categoryId && allProducts.length === 0) {
+  if (productsError && allProducts.length === 0) {
     return (
       <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
         <View style={[styles.header, isRTL && styles.headerRTL]}>
@@ -515,7 +510,6 @@ const createStyles = (theme: AppTheme, isRTL: boolean) => {
     },
     skeletonContainer: {
       flex: 1,
-      padding: 16,
       backgroundColor: palette.background,
     },
     emptyContainer: {

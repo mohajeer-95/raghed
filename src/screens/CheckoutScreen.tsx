@@ -246,6 +246,7 @@ const CheckoutScreen: React.FC = () => {
           totals={totals}
           address={defaultAddress as Address}
           deliverySlot={selectedSlot}
+          showCard={false}
         />
 
         <TouchableOpacity
