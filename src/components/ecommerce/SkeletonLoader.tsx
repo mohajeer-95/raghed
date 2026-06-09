@@ -64,7 +64,7 @@ export const BannerSkeleton: React.FC = () => {
   const {width: SCREEN_WIDTH} = Dimensions.get('window');
   const BANNER_WIDTH = SCREEN_WIDTH - 32;
   return (
-    <View style={{paddingHorizontal: 16, marginBottom: 20}}>
+    <View style={{paddingHorizontal: 16, marginBottom: 24}}>
       <SkeletonLoader width={BANNER_WIDTH} height={180} borderRadius={16} />
     </View>
   );

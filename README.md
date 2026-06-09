@@ -1,4 +1,16 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Rageed (Ragheed) — Mobile App
+
+React Native e-commerce app for grocery/vegetable ordering and delivery (Saudi Arabia).
+
+**Documentation for developers & AI assistants:**
+
+- **[AI_PROJECT_GUIDE.md](./AI_PROJECT_GUIDE.md)** — Full project structure, business flows, API map, and conventions (start here)
+- [FIREBASE_SETUP.md](./FIREBASE_SETUP.md) — Push notifications setup
+- [CODE_STRUCTURE_GUIDE.md](./CODE_STRUCTURE_GUIDE.md) — Legacy guide (outdated; team app era)
+
+---
+
+This project was bootstrapped with [`@react-native-community/cli`](https://github.com/react-native-community/cli).
 
 # Getting Started
 

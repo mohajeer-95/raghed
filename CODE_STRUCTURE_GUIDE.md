@@ -1,5 +1,8 @@
 # Code Structure Guide - Design & API Architecture
 
+> **⚠️ OUTDATED (May 2026):** This guide describes an older **Motive Crew** team-management app. The current codebase is an **e-commerce grocery delivery app (Rageed/Ragheed)**.  
+> **For AI assistants and up-to-date architecture, use [`AI_PROJECT_GUIDE.md`](./AI_PROJECT_GUIDE.md) instead.**
+
 ## 📋 Table of Contents
 1. [Project Overview](#project-overview)
 2. [Project Structure](#project-structure)

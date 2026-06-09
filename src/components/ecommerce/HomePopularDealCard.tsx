@@ -23,6 +23,8 @@ const H_PADDING = 16;
 const GAP = 12;
 const CARD_WIDTH = Math.round((SCREEN_WIDTH - H_PADDING * 2 - GAP) / 2);
 const CARD_HEIGHT = 268;
+const IMAGE_AREA_HEIGHT = 128;
+const INFO_AREA_MIN_HEIGHT = 76;
 
 const HomePopularDealCard: React.FC<HomePopularDealCardProps> = ({
   product,
@@ -91,11 +93,11 @@ const HomePopularDealCard: React.FC<HomePopularDealCardProps> = ({
         <Text style={styles.name} numberOfLines={1}>
           {product.name}
         </Text>
-        {!!unitText && (
-          <Text style={styles.unit} numberOfLines={1}>
+        {!!unitText ? (
+          <Text style={styles.unit} numberOfLines={2} ellipsizeMode="tail">
             {unitText}
           </Text>
-        )}
+        ) : null}
       </View>
 
       {/* Add to cart bar */}
@@ -171,9 +173,10 @@ const createStyles = (theme: AppTheme, isRTL: boolean) => {
       justifyContent: 'center',
     },
     imageArea: {
-      height: 150,
+      height: IMAGE_AREA_HEIGHT,
       alignItems: 'center',
       justifyContent: 'center',
+      backgroundColor: palette.productImageWell,
     },
     imageCircle: {
       position: 'absolute',
@@ -187,31 +190,37 @@ const createStyles = (theme: AppTheme, isRTL: boolean) => {
       height: 120,
     },
     infoArea: {
-      flex: 1,
+      minHeight: INFO_AREA_MIN_HEIGHT,
       alignItems: 'center',
+      justifyContent: 'center',
       paddingHorizontal: 12,
-      paddingTop: 0,
+      paddingVertical: 4,
+      flexShrink: 0,
     },
     price: {
       color: palette.success,
       fontWeight: '800',
       fontSize: 16,
+      lineHeight: 20,
       marginTop: 2,
-      marginBottom: 6,
+      marginBottom: 4,
+      textAlign: 'center',
     },
     name: {
       color: palette.text,
       fontWeight: '800',
       fontSize: 16,
+      lineHeight: 20,
       textAlign: 'center',
       marginBottom: 2,
     },
     unit: {
       color: palette.textSecondary,
       fontSize: 12,
+      lineHeight: 17,
       fontWeight: '600',
-      opacity: 0.9,
       textAlign: 'center',
+      width: '100%',
     },
     addBar: {
       borderTopWidth: 1,

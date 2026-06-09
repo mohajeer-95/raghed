@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {Platform} from 'react-native';
 import Toast from 'react-native-toast-message';
-import i18n from '../i18n';
+import i18n, {getApiLanguage} from '../i18n';
 
 /**
  * Production API URL
@@ -75,14 +75,17 @@ class ApiClient {
 
   private async getHeaders(customHeaders?: Record<string, string>) {
     const token = await AsyncStorage.getItem('token');
-    console.log('token :::::::::::    >>>>>>  ', token);
-    const language = await AsyncStorage.getItem('language') || 'ar'; // Default to 'ar' as per API example
+    const language = await getApiLanguage();
     const headers: Record<string, string> = {
       'Content-Type': 'application/json',
       Accept: 'application/json',
       'Accept-Language': language,
       ...customHeaders,
     };
+
+    if (__DEV__) {
+      console.log('[API] Accept-Language:', language);
+    }
 
     if (token) {
       headers.Authorization = `Bearer ${token}`;

@@ -7,7 +7,43 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 const en = require('./locales/en.json') as Record<string, any>;
 const ar = require('./locales/ar.json') as Record<string, any>;
 
-const LANGUAGE_STORAGE_KEY = 'rageed.language.preference';
+export const LANGUAGE_STORAGE_KEY = 'rageed.language.preference';
+/** @deprecated Legacy key — kept in sync for older API client reads */
+const LEGACY_API_LANGUAGE_KEY = 'language';
+
+export type AppLanguage = 'en' | 'ar';
+
+const normalizeLanguage = (value?: string | null): AppLanguage | null => {
+  if (!value) return null;
+  if (value === 'ar' || value.startsWith('ar')) return 'ar';
+  if (value === 'en' || value.startsWith('en')) return 'en';
+  return null;
+};
+
+export const persistLanguagePreference = async (language: AppLanguage): Promise<void> => {
+  await AsyncStorage.setItem(LANGUAGE_STORAGE_KEY, language);
+  await AsyncStorage.setItem(LEGACY_API_LANGUAGE_KEY, language);
+};
+
+/** Language sent as API `Accept-Language` header — synced with app i18n */
+export const getApiLanguage = async (): Promise<AppLanguage> => {
+  if (isI18nInitialized()) {
+    const fromI18n = normalizeLanguage(i18n.language);
+    if (fromI18n) return fromI18n;
+  }
+
+  try {
+    const stored = normalizeLanguage(await AsyncStorage.getItem(LANGUAGE_STORAGE_KEY));
+    if (stored) return stored;
+
+    const legacy = normalizeLanguage(await AsyncStorage.getItem(LEGACY_API_LANGUAGE_KEY));
+    if (legacy) return legacy;
+  } catch (error) {
+    console.warn('[i18n] Failed to read language for API header', error);
+  }
+
+  return getDeviceLanguage();
+};
 
 export const getDeviceLanguage = (): 'en' | 'ar' => {
   const locales = RNLocalize.getLocales();
@@ -23,10 +59,16 @@ I18nManager.allowRTL(false);
 I18nManager.forceRTL(false);
 
 const initI18n = async () => {
-  const language = getDeviceLanguage();
+  let language: AppLanguage = getDeviceLanguage();
 
   try {
-    await AsyncStorage.setItem(LANGUAGE_STORAGE_KEY, language);
+    const stored =
+      normalizeLanguage(await AsyncStorage.getItem(LANGUAGE_STORAGE_KEY)) ??
+      normalizeLanguage(await AsyncStorage.getItem(LEGACY_API_LANGUAGE_KEY));
+    if (stored) {
+      language = stored;
+    }
+    await persistLanguagePreference(language);
   } catch (_) {}
 
   await i18n.use(initReactI18next).init({
@@ -44,9 +86,9 @@ const initI18n = async () => {
   return language;
 };
 
-export const changeLanguage = async (language: 'en' | 'ar') => {
+export const changeLanguage = async (language: AppLanguage) => {
   try {
-    await AsyncStorage.setItem(LANGUAGE_STORAGE_KEY, language);
+    await persistLanguagePreference(language);
     await i18n.changeLanguage(language);
     return true;
   } catch (error) {

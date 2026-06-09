@@ -213,7 +213,7 @@ const createStyles = (theme: AppTheme, isRTL: boolean) => {
   const palette = theme.colors;
   return StyleSheet.create({
     container: {
-      marginBottom: 1,
+      marginBottom: 24,
       marginTop: 15,
     },
     listContent: {
